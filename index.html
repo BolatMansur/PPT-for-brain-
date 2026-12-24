@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guide to Humans — KUAS Talking to Aliens Interactive 3D Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   ANTI-AI EDITORIAL DESIGN SYSTEM — BOLD GEOMETRY, KINETIC 3D MORPH, HIGH CONTRAST
+   Inspired by editorial poster art + 3D Z-depth transitions (zero rounded-card slop!)
+   ============================================================================ */
+:root {
+  --font-display: 'Outfit', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --obsidian: #0D1117;
+  --plum: #131020;
+  --charcoal: #12141C;
+  --cream: #F7F3EA;
+  --ivory: #FBF9F5;
+  --sand: #FAF3E8;
+  --ink: #111827;
+  --ink-muted: #4B5563;
+
+  --volt: #C8FF2E;
+  --coral: #FF5436;
+  --amber: #FFB703;
+  --magenta: #FF2E63;
+  --emerald: #059669;
+  --cobalt: #1D4ED8;
+  --violet: #7C3AED;
+  --sky: #0284C7;
+  --teal: #0D9488;
+  --nvidia: #76B900;
+  --gold: #C58F17;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background: var(--obsidian);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+body.editing { user-select: text; }
+body.no-anim, body.no-anim * { transition: none !important; animation-duration: 0.001s !important; }
+
+/* Top kinetic rainbow-signal progress bar */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 4px; width: 8.33%;
+  background: linear-gradient(90deg, var(--volt), var(--coral), var(--amber), var(--nvidia));
+  z-index: 9000;
+  transition: width 0.55s var(--ease-expo);
+}
+
+/* ============================================================================
+   BRAZIL-STYLE 3D Z-DEPTH MORPH STAGE ENGINE
+   ============================================================================ */
+.deck-stage {
+  position: relative;
+  width: 100vw; height: 100vh; height: 100dvh;
+  perspective: 2400px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(22px, 3.2vh, 38px) clamp(28px, 4vw, 58px) 68px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, -210px) scale3d(0.93, 0.93, 1);
+  transition: opacity 0.62s var(--ease-expo), transform 0.78s var(--ease-expo), visibility 0s linear 0.65s;
+  will-change: transform, opacity;
+}
+.slide.from-prev { transform: translate3d(0, 0, 175px) scale3d(1.06, 1.06, 1); }
+.slide.prev-out  { opacity: 0; visibility: hidden; z-index: 2; transform: translate3d(0, 0, 175px) scale3d(1.06, 1.06, 1); transition: opacity 0.52s var(--ease-expo), transform 0.68s var(--ease-expo), visibility 0s linear 0.55s; }
+.slide.next-out  { opacity: 0; visibility: hidden; z-index: 2; transform: translate3d(0, 0, -210px) scale3d(0.93, 0.93, 1); transition: opacity 0.52s var(--ease-expo), transform 0.68s var(--ease-expo), visibility 0s linear 0.55s; }
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto; z-index: 5;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition: opacity 0.62s var(--ease-expo), transform 0.78s var(--ease-expo), visibility 0s linear 0s;
+}
+.slide.has-3d { padding-right: calc(46% + clamp(24px, 3vw, 44px)); }
+
+/* Kinetic directional entrances */
+.m-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale3d(0.97, 0.97, 1);
+  transition: opacity 0.58s var(--ease-expo), transform 0.74s var(--ease-expo);
+}
+.m-left  { transform: translate3d(-44px, 0, 0) rotate(-1.4deg); }
+.m-right { transform: translate3d(44px, 0, 0) rotate(1.4deg); }
+.m-pop   { transform: scale3d(0.84, 0.84, 1) translate3d(0, 16px, 0); }
+.slide.active .m-item { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); }
+.slide.active .m-tilt { opacity: 1; transform: rotate(var(--tilt, -1.6deg)); }
+.d1 { transition-delay: 0.04s; }
+.d2 { transition-delay: 0.11s; }
+.d3 { transition-delay: 0.18s; }
+.d4 { transition-delay: 0.25s; }
+.d5 { transition-delay: 0.32s; }
+.d6 { transition-delay: 0.39s; }
+
+/* Animated ScaleX Data Bars */
+.bar-track { width: 100%; height: 10px; background: rgba(17,24,39,0.12); overflow: hidden; }
+.bar-fill {
+  height: 100%; transform-origin: left center; transform: scaleX(0);
+  transition: transform 1.05s var(--ease-expo) 0.28s;
+}
+.slide.active .bar-fill { transform: scaleX(1); }
+
+/* ============================================================================
+   NON-RECTANGULAR ARCHITECTURAL SHAPES (ZERO PLAIN ROUNDED WHITE CARDS!)
+   ============================================================================ */
+.chamfer {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.slant-right {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+.chevron-step {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 12px 50%);
+}
+.seal-circle {
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  animation: gentleBob 4.8s ease-in-out infinite;
+}
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* ============================================================================
+   TYPOGRAPHY & EDITORIAL HAIRLINES
+   ============================================================================ */
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.kicker-bar { width: 28px; height: 3px; background: currentColor; display: inline-block; }
+
+.giant-h1 {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(2.6rem, 5.4vw, 4.7rem);
+  line-height: 0.94; letter-spacing: -0.03em; text-transform: uppercase;
+}
+.slide-h2 {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(1.85rem, 3.3vw, 2.95rem);
+  line-height: 0.98; letter-spacing: -0.025em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.deck-lead {
+  font-size: clamp(0.92rem, 1.18vw, 1.06rem);
+  line-height: 1.44; max-width: 56ch; margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+.rule-list { display: flex; flex-direction: column; }
+.rule-row {
+  padding: clamp(9px, 1.25vh, 13px) 0;
+  border-top: 1.5px solid rgba(17, 24, 39, 0.14);
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+}
+.rule-row:last-child { border-bottom: 1.5px solid rgba(17, 24, 39, 0.14); }
+.rule-idx {
+  font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; line-height: 1.1;
+}
+.rule-row h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(0.95rem, 1.18vw, 1.08rem); margin-bottom: 2px; }
+.rule-row p { font-size: clamp(0.8rem, 0.96vw, 0.9rem); line-height: 1.4; opacity: 0.86; }
+
+/* ============================================================================
+   PERSISTENT ARCHITECTURAL 3D BRAIN STAGE (Chamfered Frame — NOT Rounded Box!)
+   ============================================================================ */
+.stage3d-wrap {
+  position: fixed;
+  top: clamp(20px, 3vh, 34px);
+  right: clamp(22px, 2.8vw, 42px);
+  bottom: 66px;
+  width: 44.5%;
+  clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+  background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #EFECE4 72%, #E2DDD2 100%);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+  z-index: 20;
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translate3d(38px, 0, 0) scale(0.96);
+  transition: opacity 0.55s var(--ease-expo), transform 0.65s var(--ease-expo), background 0.45s ease;
+}
+.stage3d-wrap.visible { opacity: 1; pointer-events: auto; transform: translate3d(0, 0, 0) scale(1); }
+.stage3d-wrap.dark-stage,
+.stage3d-wrap.mri-active {
+  background: radial-gradient(circle at 50% 46%, #1B1F38 0%, #0D1021 72%, #070912 100%);
+}
+/* Crisp corner diagonal accent lines inside chamfered stage */
+.stage3d-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 1.5px solid rgba(17, 24, 39, 0.12);
+}
+.stage3d-wrap.dark-stage::after,
+.stage3d-wrap.mri-active::after { border-color: rgba(56, 189, 248, 0.28); }
+
+#brainCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+#brainCanvas:active { cursor: grabbing; }
+
+.pin-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pin-callout {
+  position: absolute; top: 0; left: 0;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px 5px 9px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 11px; line-height: 1.2; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+.stage3d-wrap.dark-stage .pin-callout,
+.stage3d-wrap.mri-active .pin-callout {
+  background: rgba(13, 17, 29, 0.92);
+  color: #F8FAFC;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.pin-dot { width: 8px; height: 8px; transform: rotate(45deg); background: var(--cobalt); flex-shrink: 0; }
+.pin-callout.emerald .pin-dot { background: var(--emerald); }
+.pin-callout.amber   .pin-dot { background: var(--amber); }
+.pin-callout.rose    .pin-dot { background: var(--coral); }
+.pin-callout.violet  .pin-dot { background: var(--violet); }
+.pin-callout.sky     .pin-dot { background: var(--sky); }
+.pin-callout.magenta .pin-dot { background: var(--magenta); }
+.pin-callout.muted   .pin-dot { background: #64748B; }
+.pin-callout.muted { opacity: 0.80; }
+.pin-text strong { font-family: var(--font-display); font-weight: 800; display: block; letter-spacing: 0.01em; }
+.pin-text small { font-size: 9.8px; opacity: 0.74; font-weight: 600; }
+
+.stage-top-bar {
+  position: absolute; top: 14px; left: 24px; right: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  pointer-events: none;
+}
+.stage-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px;
+  background: rgba(17, 24, 39, 0.90); color: #FFFFFF;
+  font-family: var(--font-mono); font-size: 10.8px; font-weight: 700; letter-spacing: 0.04em;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.stage3d-wrap.mri-active .stage-tag { background: rgba(2, 132, 199, 0.25); border: 1px solid rgba(56, 189, 248, 0.5); color: #E0F2FE; }
+.stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--volt); }
+.stage-hint {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  color: rgba(17, 24, 39, 0.62); padding: 4px 8px; background: rgba(255,255,255,0.65);
+}
+.stage3d-wrap.dark-stage .stage-hint,
+.stage3d-wrap.mri-active .stage-hint { color: #94A3B8; background: rgba(13, 17, 29, 0.65); }
+
+.brain-dock {
+  position: absolute; left: 12px; right: 24px; bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  padding: 7px 10px;
+  background: rgba(17, 24, 39, 0.90); color: #F8FAFC;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+.dock-grp { display: flex; align-items: center; gap: 6px; }
+.dock-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  font-family: var(--font-mono); font-size: 10.8px; font-weight: 700;
+  padding: 5px 9px; cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dock-btn:hover { background: rgba(255, 255, 255, 0.20); }
+.dock-btn.active { background: var(--volt); border-color: var(--volt); color: var(--obsidian); }
+.split-wrap { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; color: #CBD5E1; }
+.split-slider { width: 70px; accent-color: var(--volt); cursor: pointer; }
+
+/* ============================================================================
+   INTERACTIVE CHIPS & CONTROLS (Sharp Editorial / Slanted Pills — NOT Boring Boxes!)
+   ============================================================================ */
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.mode-chip {
+  border: 1.5px solid currentColor;
+  background: transparent;
+  font-family: var(--font-display); font-weight: 800; font-size: 12.5px;
+  letter-spacing: 0.02em; text-transform: uppercase;
+  padding: 7px 13px; cursor: pointer;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: all 0.24s var(--ease-spring);
+}
+.mode-chip:hover { transform: translateY(-2px); }
+
+/* ============================================================================
+   INDIVIDUAL SLIDE CUSTOM ART DIRECTION (EVERY SLIDE HAS ITS OWN SOUL!)
+   ============================================================================ */
+
+/* --- SLIDE 01: COVER (Obsidian + Electric Volt + Solar Coral + Voyager Brass) --- */
+.s01 { background: var(--obsidian); color: #F8F7F4; }
+.s01-deco-slash {
+  position: absolute; top: 0; right: 0; width: 42vw; height: 100%;
+  background: linear-gradient(155deg, #161E2E 0%, #0F1521 100%);
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none; z-index: 0;
+}
+.s01-grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.25fr 0.85fr; align-items: center; gap: 36px;
+}
+.s01-specs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px;
+}
+.spec-slab {
+  background: rgba(255,255,255,0.055);
+  border-top: 3px solid var(--volt);
+  padding: 13px 16px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.spec-slab.coral { border-top-color: var(--coral); }
+.spec-slab.amber { border-top-color: var(--amber); }
+.spec-slab.sky   { border-top-color: #38BDF8; }
+.spec-big { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.65rem, 2.7vw, 2.35rem); line-height: 1; margin-bottom: 4px; }
+.spec-sub { font-size: 12.5px; color: #CBD5E1; line-height: 1.32; }
+
+/* Voyager Golden Record Plate (Echoing Page 5 of KUAS Brief!) */
+.voyager-wrap { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.voyager-disc {
+  width: min(33vw, 375px); height: min(33vw, 375px);
+  animation: slowSpin 42s linear infinite;
+  filter: drop-shadow(0 24px 50px rgba(200, 255, 46, 0.14));
+}
+@keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.voyager-seal {
+  position: absolute; bottom: -8px; right: 12px;
+  width: 112px; height: 112px;
+  background: var(--volt); color: var(--obsidian);
+  box-shadow: 0 14px 32px rgba(200, 255, 46, 0.30);
+}
+
+/* --- SLIDE 02: WHAT IS SCIENCE? (Editorial Cream + Diagonal Split Verdict!) --- */
+.s02 { background: var(--cream); color: var(--ink); }
+.s02-bg-accent {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 34%;
+  background: #EFE7D6;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none; z-index: 0;
+}
+.chevron-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 18px; position: relative; z-index: 2;
+}
+.chev-item {
+  background: #111827; color: #F8F7F4;
+  padding: 13px 16px 13px 22px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 12px 50%);
+}
+.chev-item:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-left: 16px; }
+.chev-item.end { background: var(--emerald); }
+.chev-num { font-family: var(--font-mono); font-size: 10px; color: var(--volt); font-weight: 800; }
+.chev-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 900; text-transform: uppercase; margin: 2px 0; }
+.chev-desc { font-size: 11.8px; color: #D1D5DB; line-height: 1.3; }
+
+.verdict-arena {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; position: relative; z-index: 2;
+}
+.verdict-slab {
+  padding: 20px 24px; position: relative;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.verdict-pass { background: #064E3B; color: #ECFDF5; }
+.verdict-fail { background: #881337; color: #FFF1F2; }
+.verdict-stamp {
+  display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  padding: 3px 10px; margin-bottom: 8px; letter-spacing: 0.08em;
+}
+
+/* --- SLIDE 03: BRAIN THINKING VS FEELING (Bone Ivory + Crisp Structural Lines) --- */
+.s03 { background: var(--ivory); color: var(--ink); }
+.s03 .mode-chip { color: var(--ink); border-color: rgba(17,24,39,0.28); }
+.s03 .mode-chip.active { background: var(--ink); color: var(--volt); border-color: var(--ink); }
+.brain-focus-slab {
+  background: #111827; color: #F8FAFC;
+  padding: 16px 20px; margin-bottom: 12px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.puzzle-strip {
+  background: #FEF3C7; border-left: 5px solid var(--coral);
+  padding: 12px 16px;
+}
+
+/* --- SLIDE 04: ALL 5+1 SENSES IN ONE SLIDE --- */
+.s04 { background: #F2F4F8; color: var(--ink); }
+.sense-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+.sense-btn {
+  border: 2px solid transparent; background: #FFFFFF; color: var(--ink);
+  padding: 9px 6px; text-align: center; cursor: pointer;
+  font-family: var(--font-display); font-weight: 800; font-size: 12px; text-transform: uppercase;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: all 0.22s var(--ease-spring);
+}
+.sense-btn small { display: block; font-family: var(--font-mono); font-size: 9px; opacity: 0.7; margin-top: 2px; }
+.sense-btn.active { color: #FFFFFF; transform: translateY(-2px); }
+.sense-hero-slab {
+  background: #111827; color: #F8FAFC; padding: 16px 20px; margin-bottom: 12px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.ebb-mini {
+  background: #FFFFFF; border-top: 3px solid var(--sky); padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.ebb-svg { width: 220px; height: 78px; flex-shrink: 0; }
+.ebb-ring { transition: opacity 0.5s ease; }
+.ebb-c { transition: transform 0.6s var(--ease-expo); }
+.ebb-mini.verified .ebb-ring { opacity: 0.14; }
+.ebb-mini.verified .ebb-l { transform: translateX(48px); }
+.ebb-mini.verified .ebb-r { transform: translateX(-48px); }
+
+/* --- SLIDE 05: HOW WE FEEL — ALL EMOTIONS IN ONE SLIDE (Midnight Plum!) --- */
+.s05 { background: var(--plum); color: #F8FAFC; }
+.emo-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.emo-btn {
+  border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: #E2E8F0;
+  padding: 8px 14px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 800; font-size: 12.5px; text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: all 0.24s var(--ease-spring);
+}
+.emo-btn:hover { background: rgba(255,255,255,0.14); }
+.emo-btn.active { color: #0D1117; border-color: transparent; transform: scale(1.04); }
+.emo-readout {
+  background: rgba(255,255,255,0.07);
+  border-left: 5px solid var(--amber);
+  padding: 16px 20px; margin-bottom: 14px;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.emo-chem-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.emo-metric {
+  border-top: 2px solid rgba(255,255,255,0.20); padding-top: 8px;
+}
+.emo-metric small { font-family: var(--font-mono); font-size: 10px; color: #94A3B8; text-transform: uppercase; display: block; }
+.emo-metric strong { font-family: var(--font-display); font-size: 0.98rem; color: #FFFFFF; }
+
+/* --- SLIDE 06: GRATITUDE (Warm Terracotta Sand + Botanical Emerald) --- */
+.s06 { background: var(--sand); color: var(--ink); }
+.split-compare {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
+}
+.cmp-block {
+  padding: 14px 16px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* --- SLIDE 07: DOPAMINE & ADDICTION (High-Voltage Charcoal + Neon Amber & Magenta!) --- */
+.s07 { background: var(--charcoal); color: #F8FAFC; }
+.dopa-loop {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
+}
+.dopa-node {
+  background: rgba(255, 183, 3, 0.12); border-top: 3px solid var(--amber);
+  padding: 10px 11px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.dopa-node.hot { background: rgba(255, 46, 99, 0.16); border-top-color: var(--magenta); }
+.dopa-node strong { font-family: var(--font-display); font-size: 13px; display: block; color: var(--amber); }
+.dopa-node.hot strong { color: #FF6B93; }
+.dopa-node span { font-size: 11.2px; color: #CBD5E1; line-height: 1.3; display: block; margin-top: 2px; }
+
+.tolerance-box {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255, 46, 99, 0.35);
+  padding: 13px 16px;
+}
+
+/* --- SLIDE 08: MEMORY & FORGETTING (Editorial Paper + Stepped Cliff!) --- */
+.s08 { background: #F4F1E8; color: var(--ink); }
+.cliff-bars {
+  display: flex; align-items: flex-end; gap: 7px; height: 112px;
+  padding: 14px 8px 4px; border-bottom: 2px solid var(--ink);
+  margin-bottom: 12px;
+}
+.cliff-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.cliff-pct { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--cobalt); }
+.cliff-fill {
+  width: 100%; background: linear-gradient(180deg, #3730A3, #1D4ED8);
+  clip-path: polygon(0 6px, 100% 0, 100% 100%, 0 100%);
+  height: 0; transition: height 0.9s var(--ease-expo);
+}
+.slide.active .cliff-fill { height: var(--h); }
+.cliff-lbl { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--ink-muted); }
+
+/* --- SLIDE 09: FULL HUMAN HISTORY (Adam & Eve -> Cheops -> Scythians -> Golden Age -> Renaissance -> Industrial -> Today!) --- */
+.s09 { background: #FBF6EC; color: var(--ink); }
+.s09-ribbon-track {
+  position: relative;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+  margin-bottom: 16px;
+}
+.era-node {
+  position: relative; cursor: pointer;
+  background: #FFFFFF; color: var(--ink);
+  border-top: 4px solid var(--era-col, var(--gold));
+  padding: 11px 10px 12px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  box-shadow: 0 6px 18px rgba(20, 26, 38, 0.08);
+  transition: transform 0.28s var(--ease-spring), background 0.25s ease, color 0.25s ease;
+  text-align: left;
+  border-left: none; border-right: none; border-bottom: none;
+}
+.era-node:hover { transform: translateY(-5px); }
+.era-node.active {
+  background: #141A26; color: #FFFFFF;
+  transform: translateY(-7px);
+  box-shadow: 0 16px 32px rgba(20, 26, 38, 0.24);
+}
+.era-ico { width: 26px; height: 26px; margin-bottom: 6px; display: block; }
+.era-yr { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; color: var(--era-col, var(--gold)); display: block; }
+.era-node.active .era-yr { color: var(--volt); }
+.era-name { font-family: var(--font-display); font-weight: 900; font-size: 12.5px; line-height: 1.15; margin: 3px 0; text-transform: uppercase; display: block; }
+.era-short { font-size: 10.6px; line-height: 1.28; opacity: 0.78; display: block; }
+
+.era-spotlight {
+  display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 22px; align-items: center;
+  background: #141A26; color: #F8FAFC;
+  padding: 20px 26px;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.era-spot-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  padding: 3px 10px; background: var(--volt); color: var(--obsidian); margin-bottom: 8px;
+}
+.era-spot-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.35rem, 2.2vw, 1.95rem); text-transform: uppercase; margin-bottom: 6px; }
+.era-spot-desc { font-size: clamp(0.86rem, 1.05vw, 0.98rem); line-height: 1.48; color: #CBD5E1; }
+.era-spot-stat {
+  border-left: 3px solid var(--volt); padding-left: 18px;
+}
+.era-spot-num { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.9rem, 3vw, 2.7rem); color: var(--volt); line-height: 1; }
+.era-spot-cap { font-size: 12.5px; color: #E2E8F0; margin-top: 6px; line-height: 1.35; }
+
+/* --- SLIDE 10: HUMAN BRAIN VS NVIDIA GB200 NVL72 RACK! --- */
+.s10 { background: #0C0F14; color: #F8FAFC; }
+.s10-diag-nvidia {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 49%;
+  background: linear-gradient(160deg, #101B0B 0%, #091107 100%);
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none; z-index: 0;
+}
+.vs-arena {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 68px 1fr; align-items: stretch; gap: 10px;
+  margin-bottom: 14px;
+}
+.vs-side {
+  padding: 18px 22px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.vs-brain { background: rgba(255, 84, 54, 0.13); border: 1.5px solid rgba(255, 84, 54, 0.45); }
+.vs-nvidia { background: rgba(118, 185, 0, 0.13); border: 1.5px solid rgba(118, 185, 0, 0.50); }
+.vs-bolt {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 1.9rem; color: var(--amber);
+}
+.vs-mega { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 0.96; margin: 4px 0 6px; }
+.vs-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.vs-m { border-top: 1px solid rgba(255,255,255,0.16); padding-top: 6px; font-size: 12px; color: #CBD5E1; }
+.vs-m strong { display: block; font-family: var(--font-mono); font-size: 13px; color: #FFFFFF; }
+
+.power-sim {
+  position: relative; z-index: 2;
+  background: rgba(255,255,255,0.06);
+  border-top: 3px solid var(--volt);
+  padding: 13px 18px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
+}
+.scale-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale-btn {
+  border: 1.5px solid rgba(255,255,255,0.25); background: transparent; color: #E2E8F0;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  padding: 6px 10px; cursor: pointer;
+}
+.scale-btn.active { background: var(--nvidia); border-color: var(--nvidia); color: #091107; }
+
+/* --- SLIDE 11: CLOSING (Obsidian + Giant Volt & Coral Display!) --- */
+.s11 { background: var(--obsidian); color: #F8F7F4; }
+.s11-takeaways {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 24px;
+}
+.tk-slab {
+  border-top: 4px solid var(--volt); padding: 14px 16px; background: rgba(255,255,255,0.05);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.tk-slab.coral { border-top-color: var(--coral); }
+.tk-slab.sky   { border-top-color: #38BDF8; }
+
+/* --- SLIDE 12: APA SOURCES (Clean Editorial Parchment Columns — ZERO Boxes!) --- */
+.s12 { background: var(--cream); color: var(--ink); }
+.apa-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px;
+  border-top: 2px solid var(--ink); padding-top: 12px;
+}
+.apa-row {
+  font-size: clamp(10.3px, 0.8vw, 11.6px); line-height: 1.38; color: #374151;
+  padding-left: 16px; text-indent: -16px;
+}
+.apa-row strong { color: var(--ink); }
+
+/* ============================================================================
+   HUD BAR, NOTES DRAWER, GRID MODAL & LASER POINTER (Brazil-Grade UX!)
+   ============================================================================ */
+.hud {
+  position: fixed; left: clamp(22px, 3vw, 46px); right: clamp(22px, 3vw, 46px); bottom: 12px;
+  height: 42px; display: flex; align-items: center; justify-content: space-between;
+  z-index: 8000; pointer-events: none;
+}
+.hud-pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 9px; background: rgba(13, 17, 23, 0.88); color: #F8FAFC;
+  border: 1px solid rgba(255,255,255,0.16);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.hud-btn {
+  border: none; background: transparent; color: #E2E8F0;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  padding: 5px 9px; cursor: pointer; transition: color 0.18s ease, background 0.18s ease;
+}
+.hud-btn:hover { background: rgba(200, 255, 46, 0.16); color: var(--volt); }
+.hud-btn.active { background: var(--volt); color: var(--obsidian); }
+.hud-count { font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: var(--volt); padding: 0 6px; }
+.hud-title { font-family: var(--font-display); font-size: 12px; font-weight: 800; color: #94A3B8; padding: 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.spotlight {
+  position: fixed; width: 32px; height: 32px; border-radius: 50%;
+  border: 3px solid var(--volt); background: rgba(200,255,46,0.20);
+  box-shadow: 0 0 24px rgba(200,255,46,0.85);
+  pointer-events: none; z-index: 9999; display: none; transform: translate(-50%,-50%);
+}
+body.laser-on .spotlight { display: block; }
+
+.notes-drawer {
+  position: fixed; left: clamp(22px, 3vw, 46px); bottom: 64px;
+  width: min(540px, calc(100vw - 44px)); max-height: 230px; overflow-y: auto;
+  background: rgba(13, 17, 23, 0.96); color: #F1F5F9;
+  border: 1.5px solid var(--volt); padding: 14px 18px;
+  z-index: 9500; display: none;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.notes-drawer.open { display: block; }
+.notes-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--volt); margin-bottom: 6px; }
+.notes-body { font-size: 13px; line-height: 1.54; color: #E2E8F0; }
+
+.grid-modal {
+  position: fixed; inset: 0; background: rgba(13, 17, 23, 0.94); z-index: 9900;
+  padding: 32px 46px; overflow-y: auto; display: none;
+}
+.grid-modal.open { display: block; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
+.grid-card {
+  background: rgba(255,255,255,0.06); border-top: 3px solid rgba(255,255,255,0.2);
+  padding: 14px 16px; color: #F8FAFC; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.grid-card:hover, .grid-card.current { border-top-color: var(--volt); background: rgba(200,255,46,0.12); transform: translateY(-3px); }
+.grid-card small { font-family: var(--font-mono); color: var(--volt); font-weight: 800; }
+.grid-card strong { display: block; font-family: var(--font-display); font-size: 14.5px; margin-top: 4px; text-transform: uppercase; }
+
+@media print {
+  @page { size: 13.333in 7.5in landscape; margin: 0; }
+  html, body { overflow: visible !important; height: auto !important; }
+  .hud, .progress-bar, .notes-drawer, .grid-modal, .stage3d-wrap, .spotlight { display: none !important; }
+  .slide {
+    position: relative !important; opacity: 1 !important; visibility: visible !important;
+    transform: none !important; width: 13.333in !important; height: 7.5in !important;
+    page-break-after: always; padding-right: 48px !important;
+  }
+  .slide .m-item { opacity: 1 !important; transform: none !important; }
+  .bar-fill { transform: scaleX(1) !important; }
+}
+</style>
+</head>
+<body class="no-anim">
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- ==========================================================================
+     PERSISTENT INTERACTIVE 3D HUMAN HEAD + OPENABLE FOLDED BRAIN + MRI STAGE
+     ========================================================================== -->
+<aside class="stage3d-wrap" id="stage3d" aria-label="Interactive 3D Human Brain and MRI Viewer">
+  <canvas id="brainCanvas"></canvas>
+  <div class="pin-layer" id="pinLayer"></div>
+
+  <div class="stage-top-bar">
+    <div class="stage-tag"><span class="stage-dot" id="stageDot"></span><span id="stageLabel">3D ANATOMICAL BRAIN</span></div>
+    <div class="stage-hint">DRAG 360° · SCROLL ZOOM</div>
+  </div>
+
+  <div class="brain-dock" id="brainDock">
+    <div class="dock-grp">
+      <button class="dock-btn" id="btnSplit">OPEN BRAIN</button>
+      <label class="split-wrap"><span>SPLIT</span><input class="split-slider" id="splitSlider" type="range" min="0" max="100" value="0" /></label>
+    </div>
+    <div class="dock-grp">
+      <button class="dock-btn" id="btnMri">MRI SCAN</button>
+      <button class="dock-btn" id="btnHead">HEAD SHELL</button>
+      <button class="dock-btn" id="btnReset3d">RESET</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ==========================================================================
+     12 KINETIC NON-AI SLIDES (FOLLOWING KUAS BRIEF + EXACT USER SEQUENCE)
+     ========================================================================== -->
+<main class="deck-stage" id="deckStage">
+
+  <!-- SLIDE 01: GENERAL DATA — GUIDE TO HUMANS (NO PLANET! VOYAGER RECORD + BOLD SPECS) -->
+  <section class="slide s01 active" data-title="Guide to Humans — General Data">
+    <div class="s01-deco-slash"></div>
+    <div class="s01-grid">
+      <div>
+        <div class="kicker m-item d1" style="color:var(--volt);"><span class="kicker-bar"></span>01 / KUAS TALKING TO ALIENS · FIELD MANUAL</div>
+        <h1 class="giant-h1 m-item d2">
+          YOU LANDED.<br>
+          MEET <span style="color:var(--volt);">HUMANS.</span>
+        </h1>
+        <p class="deck-lead m-item d3" style="color:#CBD5E1; margin-top:14px;">
+          Forget planets for a second—you already flew past ours. Here is the honest, no-fluff user manual to the weirdest carbon-based species on Earth: <strong>how we test truth, think, feel, get hooked on dopamine, build civilizations, and beat supercomputers on 20 watts.</strong>
+        </p>
+
+        <div class="s01-specs m-item d4">
+          <div class="spec-slab">
+            <div class="spec-big" style="color:var(--volt);">8 BILLION</div>
+            <div class="spec-sub">Active units on Earth — all running 99.9% identical DNA</div>
+          </div>
+          <div class="spec-slab coral">
+            <div class="spec-big" style="color:var(--coral);">86B / 100T</div>
+            <div class="spec-sub">Neurons &amp; synapses squeezed into a 1.4 kg skull computer</div>
+          </div>
+          <div class="spec-slab amber">
+            <div class="spec-big" style="color:var(--amber);">20 WATTS</div>
+            <div class="spec-sub">Total brain power — runs on rice, water &amp; questionable sleep</div>
+          </div>
+          <div class="spec-slab sky">
+            <div class="spec-big" style="color:#38BDF8;">1977 DISC</div>
+            <div class="spec-sub">Voyager Golden Record — our mixtape 25B km out in space</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geometric Voyager Golden Record Brass Disc (Echoing Page 5 of KUAS Brief PDF!) -->
+      <div class="voyager-wrap m-item m-pop d3">
+        <svg class="voyager-disc" viewBox="0 0 360 360" aria-label="Voyager Golden Record diagram">
+          <defs>
+            <radialGradient id="goldRec" cx="38%" cy="34%" r="68%">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="45%" stop-color="#D99B26"/>
+              <stop offset="85%" stop-color="#8A5A10"/>
+              <stop offset="100%" stop-color="#4A2E05"/>
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="180" r="170" fill="url(#goldRec)" stroke="#FEF08A" stroke-width="2.5"/>
+          <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(13,17,23,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="180" cy="180" r="108" fill="none" stroke="rgba(13,17,23,0.45)" stroke-width="1"/>
+          <circle cx="180" cy="180" r="16" fill="#0D1117" stroke="#FEF08A" stroke-width="2.5"/>
+          <!-- Voyager Pulsar Map (14 binary lines to our Sun!) -->
+          <g stroke="#0D1117" stroke-width="2.2" stroke-linecap="round">
+            <line x1="125" y1="225" x2="55" y2="190"/>
+            <line x1="125" y1="225" x2="72" y2="285"/>
+            <line x1="125" y1="225" x2="175" y2="298"/>
+            <line x1="125" y1="225" x2="195" y2="242"/>
+            <line x1="125" y1="225" x2="145" y2="150"/>
+            <line x1="125" y1="225" x2="80" y2="160"/>
+            <line x1="125" y1="225" x2="108" y2="306"/>
+          </g>
+          <!-- Stylus / Play Diagram -->
+          <circle cx="115" cy="108" r="40" fill="none" stroke="#0D1117" stroke-width="2.2"/>
+          <circle cx="115" cy="108" r="6" fill="#0D1117"/>
+          <!-- Hydrogen Hyperfine Transition (Universal Clock!) -->
+          <circle cx="222" cy="272" r="17" fill="none" stroke="#0D1117" stroke-width="2.2"/>
+          <circle cx="274" cy="272" r="17" fill="none" stroke="#0D1117" stroke-width="2.2"/>
+          <line x1="239" y1="272" x2="257" y2="272" stroke="#0D1117" stroke-width="2.2"/>
+          <!-- Waveform Telemetry -->
+          <polyline points="200,98 214,76 226,118 242,84 256,112 272,92 292,102" fill="none" stroke="#0D1117" stroke-width="2.4"/>
+          <rect x="206" y="138" width="76" height="52" fill="none" stroke="#0D1117" stroke-width="2.2"/>
+          <circle cx="244" cy="164" r="15" fill="none" stroke="#0D1117" stroke-width="2"/>
+        </svg>
+        <div class="seal-circle voyager-seal">
+          <strong style="font-family:var(--font-display); font-size:1.55rem; line-height:1;">55</strong>
+          <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:800; text-transform:uppercase;">Languages<br>on Voyager</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 02: KUAS Q1 — WHAT IS SCIENCE? (Editorial Cream + Chevron Loop + Diagonal Verdict!) -->
+  <section class="slide s02" data-title="Q1: What Is Science?">
+    <div class="s02-bg-accent"></div>
+    <div class="kicker m-item d1" style="color:var(--coral); position:relative; z-index:2;"><span class="kicker-bar"></span>02 / QUESTION 1 · WHAT IS SCIENCE?</div>
+    <h2 class="slide-h2 m-item d2" style="position:relative; z-index:2;">HOW HUMANS STOP FOOLING THEMSELVES</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted); position:relative; z-index:2;">
+      Our brains love jumping to stories. So we invented a strict rule: <strong>if reality disagrees with our favorite idea, we throw out the idea—not reality.</strong>
+    </p>
+
+    <div class="chevron-strip m-item d3">
+      <div class="chev-item"><div class="chev-num">STEP 01</div><div class="chev-title">Ask</div><div class="chev-desc">Spot something weird in nature.</div></div>
+      <div class="chev-item"><div class="chev-num">STEP 02</div><div class="chev-title">Make a Bet</div><div class="chev-desc">Predict a risky, testable outcome.</div></div>
+      <div class="chev-item"><div class="chev-num">STEP 03</div><div class="chev-title">Measure</div><div class="chev-desc">Collect real data, not opinions.</div></div>
+      <div class="chev-item"><div class="chev-num">STEP 04</div><div class="chev-title">Try to Break</div><div class="chev-desc">Attempt to prove yourself wrong.</div></div>
+      <div class="chev-item end"><div class="chev-num" style="color:#FEF08A;">STEP 05</div><div class="chev-title">Repeat</div><div class="chev-desc">Let rivals check your work.</div></div>
+    </div>
+
+    <div class="verdict-arena m-item d4">
+      <div class="verdict-slab verdict-pass">
+        <span class="verdict-stamp" style="background:var(--volt); color:var(--obsidian);">FALSIFIABLE = SCIENCE (POPPER, 1963)</span>
+        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; margin-bottom:6px;">Einstein’s 1919 Eclipse Gamble</h3>
+        <p style="font-size:13.5px; line-height:1.45; color:#D1FAE5;">
+          Einstein predicted gravity bends starlight by an exact number. If solar eclipse photos missed that number, his theory was <strong>dead on the spot</strong>. He risked being wrong—and passed.
+        </p>
+      </div>
+      <div class="verdict-slab verdict-fail">
+        <span class="verdict-stamp" style="background:#FDA4AF; color:#4C0519;">UNFALSIFIABLE = NOT SCIENCE</span>
+        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; margin-bottom:6px;">Explaining Everything After the Fact</h3>
+        <p style="font-size:13.5px; line-height:1.45; color:#FFE4E6;">
+          Popper warned against theories (like early psychoanalysis) that can explain <em>both</em> rescuing a stranger and running away. If an idea can never fail a test, you aren't testing truth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 03: KUAS Q2 — INSIDE THE BRAIN: THINKING VS SPECIFIC THINKING VS FEELING! -->
+  <section class="slide s03 has-3d" data-title="Q2: The Brain — Thinking vs. Feeling">
+    <div class="kicker m-item d1" style="color:var(--cobalt);"><span class="kicker-bar"></span>03 / QUESTION 2 · THE BRAIN ARCHITECTURE</div>
+    <h2 class="slide-h2 m-item d2">ONE SKULL. DIFFERENT ENGINES.</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted);">
+      Click each engine below to watch the live <strong>3D Human Head &amp; Brain</strong> reveal where general logic, specialized skills, and raw feelings actually live.
+    </p>
+
+    <div class="chip-row m-item d3">
+      <button class="mode-chip active" id="brHead" onclick="setBrainMode('head')">01 Head &amp; Overview</button>
+      <button class="mode-chip" id="brGeneral" onclick="setBrainMode('general')">02 Thinking (dlPFC)</button>
+      <button class="mode-chip" id="brSpecific" onclick="setBrainMode('specific')">03 Specific Thinking</button>
+      <button class="mode-chip" id="brFeeling" onclick="setBrainMode('feeling')">04 Feeling Core</button>
+    </div>
+
+    <div class="brain-focus-slab m-item d4" id="brainFocusSlab">
+      <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--volt); font-weight:800; letter-spacing:0.08em;" id="bfKicker">LAYERED HARDWARE · 86 BILLION NEURONS</div>
+      <h3 style="font-family:var(--font-display); font-size:1.25rem; font-weight:900; margin:4px 0 6px;" id="bfTitle">New Thinking Cortex Wrapped Over an Ancient Survival Core</h3>
+      <p style="font-size:13px; line-height:1.44; color:#CBD5E1;" id="bfBody">
+        Deep inside sits our <strong>Old Brain</strong> (brainstem + cerebellum) handling breathing and reflexes. Folded over top is the <strong>Cerebral Cortex</strong>—wrinkled into ridges (gyri) and grooves (sulci) to pack maximum brainpower inside a human skull.
+      </p>
+    </div>
+
+    <!-- Fun Interactive System 1 vs System 2 Bat & Ball Trap -->
+    <div class="puzzle-strip m-item d5">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+        <strong style="font-family:var(--font-display); font-size:13.5px; text-transform:uppercase; color:#9A3412;">Quick Alien Test — Catch Your Slow Brain (Kahneman, 2011)</strong>
+        <button id="btnBat" style="border:none; background:#111827; color:var(--volt); font-family:var(--font-mono); font-size:10.5px; font-weight:800; padding:4px 10px; cursor:pointer;">REVEAL TRAP</button>
+      </div>
+      <p style="font-size:12.5px; color:#431407; line-height:1.38;">
+        A bat &amp; ball cost <strong>1,100¥</strong>. The bat costs <strong>1,000¥ more</strong> than the ball. How much is the ball?
+      </p>
+      <div id="batReveal" style="display:none; margin-top:6px; font-size:12px; font-weight:800; color:#065F46;">
+        Fast System 1 shouts "100¥!" — Slow dlPFC (System 2) catches it: Ball = 50¥, Bat = 1,050¥! (Phineas Gage lost this exact area in 1848.)
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 04: KUAS Q4 — ALL 5+1 SENSES UNITED IN ONE LIVE 3D SLIDE! -->
+  <section class="slide s04 has-3d" data-title="Q4: All Human Senses in One Slide">
+    <div class="kicker m-item d1" style="color:var(--sky);"><span class="kicker-bar"></span>04 / QUESTION 4 · ALL HUMAN SENSES TOGETHER</div>
+    <h2 class="slide-h2 m-item d2">FIVE SENSORS. ONE RULE-BREAKER.</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted);">
+      Humans don't record reality like a GoPro—our brain <strong>builds</strong> it. Tap any sense below to trace its live 3D wiring (watch what <strong>Smell</strong> does!).
+    </p>
+
+    <div class="sense-tabs m-item d3">
+      <button class="sense-btn active" id="stVision"   style="background:var(--sky); color:#FFF;" onclick="setSenseTab('vision')">Sight<small>Occipital V1</small></button>
+      <button class="sense-btn"        id="stHearing"  onclick="setSenseTab('hearing')">Hearing<small>Temporal</small></button>
+      <button class="sense-btn"        id="stSmell"    onclick="setSenseTab('smell')">Smell ★<small>No Thalamus!</small></button>
+      <button class="sense-btn"        id="stTaste"    onclick="setSenseTab('taste')">Taste<small>Insula</small></button>
+      <button class="sense-btn"        id="stTouch"    onclick="setSenseTab('touch')">Touch + 6th<small>Parietal</small></button>
+    </div>
+
+    <div class="sense-hero-slab m-item d4">
+      <div style="font-family:var(--font-mono); font-size:10.5px; color:#38BDF8; font-weight:800;" id="shRoute">ROUTE: EYES (120M CELLS) → THALAMUS (LGN) → REAR OCCIPITAL V1</div>
+      <h3 style="font-family:var(--font-display); font-size:1.25rem; font-weight:900; margin:4px 0 5px;" id="shTitle">Sight: The Brain Invents Half of What You See</h3>
+      <p style="font-size:13px; line-height:1.42; color:#CBD5E1;" id="shBody">
+        Over 120 million light cells per eye flip the world upside down and wire it all the way to the <strong>back of the skull (Occipital V1)</strong>. Your brain guesses size, color, and depth using context—so illusions trick it easily!
+      </p>
+    </div>
+
+    <!-- Compact Interactive Ebbinghaus Proof + All-Senses Tally -->
+    <div class="ebb-mini m-item d5" id="ebbMini">
+      <div style="flex:1;">
+        <div style="font-family:var(--font-display); font-weight:900; font-size:12.5px; text-transform:uppercase;">Proof: Ebbinghaus Illusion</div>
+        <p style="font-size:11.5px; color:var(--ink-muted); margin:2px 0 6px;">Right orange dot looks bigger—right?</p>
+        <button id="btnEbb" style="border:none; background:var(--sky); color:#FFF; font-family:var(--font-mono); font-size:10.5px; font-weight:800; padding:5px 10px; cursor:pointer;">VERIFY EQUAL SIZE</button>
+      </div>
+      <svg class="ebb-svg" viewBox="0 0 260 94">
+        <g class="ebb-ring">
+          <circle cx="62" cy="18" r="14" fill="#CBD5E1"/><circle cx="88" cy="33" r="14" fill="#CBD5E1"/><circle cx="88" cy="61" r="14" fill="#CBD5E1"/>
+          <circle cx="62" cy="76" r="14" fill="#CBD5E1"/><circle cx="36" cy="61" r="14" fill="#CBD5E1"/><circle cx="36" cy="33" r="14" fill="#CBD5E1"/>
+          <circle cx="198" cy="29" r="6" fill="#CBD5E1"/><circle cx="212" cy="35" r="6" fill="#CBD5E1"/><circle cx="218" cy="47" r="6" fill="#CBD5E1"/>
+          <circle cx="212" cy="59" r="6" fill="#CBD5E1"/><circle cx="198" cy="65" r="6" fill="#CBD5E1"/><circle cx="184" cy="59" r="6" fill="#CBD5E1"/>
+          <circle cx="178" cy="47" r="6" fill="#CBD5E1"/><circle cx="184" cy="35" r="6" fill="#CBD5E1"/>
+        </g>
+        <circle class="ebb-c ebb-l" cx="62" cy="47" r="9.5" fill="#FF5436"/>
+        <circle class="ebb-c ebb-r" cx="198" cy="47" r="9.5" fill="#FF5436"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 05: KUAS Q3 — HOW WE FEEL: EXCITED, SAD, AFRAID, EMPATHY & COMPASSION IN ONE SLIDE! -->
+  <section class="slide s05 has-3d" data-title="Q3: How Humans Feel — Emotion Switchboard">
+    <div class="kicker m-item d1" style="color:var(--amber);"><span class="kicker-bar"></span>05 / QUESTION 3 · FULL EMOTION SWITCHBOARD</div>
+    <h2 class="slide-h2 m-item d2">CLICK A FEELING. WATCH THE BRAIN SHIFT.</h2>
+    <p class="deck-lead m-item d2" style="color:#CBD5E1;">
+      Every human feeling has a distinct physical address and chemical cocktail. Tap all 5 states to see each brain circuit light up live in MRI mode.
+    </p>
+
+    <div class="emo-grid m-item d3">
+      <button class="emo-btn active" id="emExcited"    style="background:var(--amber); color:#0D1117;" onclick="setEmotion('excited')">Excited</button>
+      <button class="emo-btn"        id="emSad"        onclick="setEmotion('sad')">Sad</button>
+      <button class="emo-btn"        id="emFear"       onclick="setEmotion('fear')">Afraid</button>
+      <button class="emo-btn"        id="emEmpathy"    onclick="setEmotion('empathy')">Empathy</button>
+      <button class="emo-btn"        id="emCompassion" onclick="setEmotion('compassion')">Compassion</button>
+    </div>
+
+    <div class="emo-readout m-item d4" id="emoReadout">
+      <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:800; color:var(--amber); letter-spacing:0.06em;" id="erTag">STATE 01 · HIGH-AROUSAL THRILL</div>
+      <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:900; margin:4px 0 6px;" id="erTitle">Excited = Same Racing Heart as Fear, Flipped by Context!</h3>
+      <p style="font-size:13px; line-height:1.44; color:#E2E8F0;" id="erBody">
+        When something thrilling happens, your <strong>Nucleus Accumbens (NAcc)</strong> and <strong>Amygdala</strong> surge with dopamine and adrenaline. Schachter &amp; Singer (1962) proved the exact same pounding heart becomes <em>Fear</em> before a tough exam or <em>Excitement</em> before a game!
+      </p>
+    </div>
+
+    <div class="emo-chem-strip m-item d5">
+      <div class="emo-metric"><small>Brain Hub</small><strong id="erHub">NAcc + Amygdala</strong></div>
+      <div class="emo-metric"><small>Key Chemistry</small><strong id="erChem">Dopamine + Adrenaline</strong></div>
+      <div class="emo-metric"><small>Human Verdict</small><strong id="erEffect">Energy + Risk-Taking</strong></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 06: GRATITUDE (mPFC & ACC — SPLIT OPEN BRAIN!) -->
+  <section class="slide s06 has-3d" data-title="Gratitude — Midline Rewiring (mPFC & ACC)">
+    <div class="kicker m-item d1" style="color:var(--emerald);"><span class="kicker-bar"></span>06 / GRATITUDE · MEDIAL PREFRONTAL CORTEX</div>
+    <h2 class="slide-h2 m-item d2">GRATITUDE LIVES INSIDE THE MIDLINE</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted);">
+      Aliens might think saying "thank you" is just polite noise. Actually, it physically lights up hidden circuits deep between our two brain hemispheres.
+    </p>
+
+    <div class="split-compare m-item d3">
+      <div class="cmp-block" style="background:#E5E7EB; color:#1F2937;">
+        <div style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--cobalt);">OUTER FRONT · dlPFC</div>
+        <div style="font-family:var(--font-display); font-weight:900; font-size:1.05rem; margin:3px 0;">Willpower &amp; Grit</div>
+        <p style="font-size:12px; line-height:1.36;">Pushes you through hard tasks—but drains mental battery fast.</p>
+      </div>
+      <div class="cmp-block" style="background:#064E3B; color:#ECFDF5;">
+        <div style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--volt);">INNER MIDLINE · mPFC + ACC</div>
+        <div style="font-family:var(--font-display); font-weight:900; font-size:1.05rem; margin:3px 0;">Genuine Gratitude</div>
+        <p style="font-size:12px; line-height:1.36; color:#D1FAE5;">We just split the 3D brain open so you can see it glowing right behind the midline!</p>
+      </div>
+    </div>
+
+    <div class="rule-list m-item d4">
+      <div class="rule-row">
+        <div class="rule-idx" style="color:var(--emerald);">01</div>
+        <div><h3>Measured Inside an MRI (Fox, Kaplan &amp; Damasio, 2015)</h3><p>When people felt true gratitude hearing rescue stories inside a scanner, their <strong>mPFC</strong> (social value) and <strong>ACC</strong> (bonding) lit up sharply.</p></div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-idx" style="color:var(--gold);">02</div>
+        <div><h3>Biological Stress Shield</h3><p>Practicing real gratitude calms the Amygdala's stress alarm, lowers cortisol, and nudges serotonin &amp; dopamine upward—bonding tribes together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 07: DOPAMINE — HOW IT RELEASES & WHY HUMANS GET ADDICTED! -->
+  <section class="slide s07 has-3d" data-title="Dopamine — Release & Addiction Trap">
+    <div class="kicker m-item d1" style="color:var(--amber);"><span class="kicker-bar"></span>07 / DOPAMINE · DESIRE &amp; ADDICTION</div>
+    <h2 class="slide-h2 m-item d2">NOT PLEASURE. <span style="color:var(--magenta);">CRAVING.</span></h2>
+    <p class="deck-lead m-item d2" style="color:#CBD5E1;">
+      Here is humanity's biggest software bug: <strong>dopamine spikes BEFORE you get the reward</strong>—driving curiosity, discovery, and 3 a.m. doomscrolling.
+    </p>
+
+    <div class="dopa-loop m-item d3">
+      <div class="dopa-node"><strong>1. CUE</strong><span>Ping, reel, or mystery question</span></div>
+      <div class="dopa-node"><strong>2. SN/VTA</strong><span>Midbrain fires dopamine spike</span></div>
+      <div class="dopa-node hot"><strong>3. NAcc</strong><span>"DO IT AGAIN!" craving surge</span></div>
+      <div class="dopa-node hot"><strong>4. CRASH</strong><span>Baseline drops below normal</span></div>
+    </div>
+
+    <div class="tolerance-box m-item d4" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <strong style="font-family:var(--font-display); font-size:1.02rem; color:#FF6B93; text-transform:uppercase;">Why Humans Get Addicted (Phones, Slots &amp; Sugar)</strong>
+        <span style="font-family:var(--font-mono); font-size:10px; font-weight:800; background:var(--magenta); color:#FFF; padding:2px 8px;">VARIABLE REWARD</span>
+      </div>
+      <p style="font-size:12.6px; line-height:1.42; color:#E2E8F0;">
+        When a reward is <strong>unpredictable</strong> (maybe the next swipe is hilarious, maybe not), dopamine fires <strong>2× harder</strong> than a guaranteed treat. Over-flooding causes the brain to delete dopamine receptors (<strong>tolerance</strong>)—so eventually you aren't chasing joy anymore; you're scrolling just to escape feeling flat.
+      </p>
+    </div>
+
+    <div class="m-item d5" style="border-top:1.5px solid rgba(255,255,255,0.16); padding-top:10px;">
+      <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; font-weight:800; margin-bottom:4px;">
+        <span style="color:var(--volt);">THE GOOD SIDE: HIGH CURIOSITY RECALL (GRUBER ET AL., 2014)</span>
+        <span style="color:var(--volt);">70.6% vs 54.1%</span>
+      </div>
+      <div class="bar-track" style="background:rgba(255,255,255,0.12);"><div class="bar-fill" style="width:70.6%; background:linear-gradient(90deg,var(--amber),var(--volt));"></div></div>
+      <p style="font-size:11.5px; color:#94A3B8; margin-top:4px;">Same dopamine highway wires into your <strong>Hippocampus</strong>—turning curiosity into a learning superpower!</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 08: KUAS Q5 — HOW MEMORY WORKS (HIPPOCAMPUS + EBBINGHAUS CLIFF) -->
+  <section class="slide s08 has-3d" data-title="Q5: How Memory Works">
+    <div class="kicker m-item d1" style="color:var(--cobalt);"><span class="kicker-bar"></span>08 / QUESTION 5 · HOW MEMORY WORKS</div>
+    <h2 class="slide-h2 m-item d2">REBUILT EVERY TIME. NEVER A VIDEO.</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted);">
+      Look inside the open brain at the curved seahorse-shaped <strong>Hippocampus</strong>. Without it, you can't save a single new fact—just ask Patient H.M. (1953).
+    </p>
+
+    <div class="m-item d3">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+        <strong style="font-family:var(--font-display); font-size:13px; text-transform:uppercase;">Ebbinghaus Forgetting Cliff (1885) — No Review</strong>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:800; color:var(--coral);">79% GONE IN 30 DAYS</span>
+      </div>
+      <div class="cliff-bars">
+        <div class="cliff-col"><span class="cliff-pct">58%</span><div class="cliff-fill" style="--h:82%;"></div><span class="cliff-lbl">20m</span></div>
+        <div class="cliff-col"><span class="cliff-pct">44%</span><div class="cliff-fill" style="--h:62%;"></div><span class="cliff-lbl">1h</span></div>
+        <div class="cliff-col"><span class="cliff-pct">36%</span><div class="cliff-fill" style="--h:51%;"></div><span class="cliff-lbl">9h</span></div>
+        <div class="cliff-col"><span class="cliff-pct">34%</span><div class="cliff-fill" style="--h:48%;"></div><span class="cliff-lbl">1d</span></div>
+        <div class="cliff-col"><span class="cliff-pct">28%</span><div class="cliff-fill" style="--h:39%;"></div><span class="cliff-lbl">2d</span></div>
+        <div class="cliff-col"><span class="cliff-pct">25%</span><div class="cliff-fill" style="--h:35%;"></div><span class="cliff-lbl">6d</span></div>
+        <div class="cliff-col"><span class="cliff-pct" style="color:var(--coral);">21%</span><div class="cliff-fill" style="--h:29%; background:var(--coral);"></div><span class="cliff-lbl">30d</span></div>
+      </div>
+    </div>
+
+    <div class="rule-list m-item d4">
+      <div class="rule-row">
+        <div class="rule-idx" style="color:var(--cobalt);">7±2</div>
+        <div><h3>Tiny RAM Window (Miller, 1956 · Atkinson &amp; Shiffrin, 1968)</h3><p>Short-term memory holds roughly <strong>7 items for ~20 seconds</strong> unless attention + repetition move them into cortex networks.</p></div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-idx" style="color:var(--coral);">H.M.</div>
+        <div><h3>The Man Frozen in 1953 (Scoville &amp; Milner, 1957)</h3><p>After losing his Hippocampus, H.M. kept childhood stories and learned motor skills, yet forgot new people minutes after meeting them. And Bartlett (1932) proved we <strong>edit</strong> memories each recall!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 09: FULL HUMAN HISTORY — ADAM & EVE -> CHEOPS -> SCYTHIANS -> GOLDEN AGE -> RENAISSANCE -> INDUSTRIAL -> TODAY! -->
+  <section class="slide s09" data-title="Human History: Adam & Eve to Today">
+    <div class="kicker m-item d1" style="color:var(--gold);"><span class="kicker-bar"></span>09 / WHO HUMANS ARE · THE FULL TIMELINE</div>
+    <h2 class="slide-h2 m-item d2">FROM FIRST HUMANS TO SPACE &amp; SILICON</h2>
+    <p class="deck-lead m-item d2" style="color:var(--ink-muted); max-width:74ch;">
+      Same 1.4 kg brain the entire way—yet click any era below to see how humanity leaped from our first beginnings to pyramids, steppe goldsmiths, science, steam, and AI.
+    </p>
+
+    <div class="s09-ribbon-track m-item d3">
+      <button class="era-node active" id="era0" style="--era-col:#059669;" onclick="setEra(0)">
+        <svg class="era-ico" viewBox="0 0 28 28"><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="18" cy="10" r="4" fill="currentColor" opacity="0.6"/><path d="M4 24c0-4 3-7 6-7h8c3 0 6 3 6 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span class="era-yr">ORIGINS</span>
+        <span class="era-name">Adam &amp; Eve</span>
+        <span class="era-short">First humans, speech &amp; moral choice</span>
+      </button>
+
+      <button class="era-node" id="era1" style="--era-col:#D97706;" onclick="setEra(1)">
+        <svg class="era-ico" viewBox="0 0 28 28"><polygon points="14,3 26,24 2,24" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="14" y1="3" x2="18" y2="24" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="era-yr">~2560 BCE</span>
+        <span class="era-name">Pyramid of Cheops</span>
+        <span class="era-short">2.3M blocks, monumental engineering</span>
+      </button>
+
+      <button class="era-node" id="era2" style="--era-col:#0E8A8A;" onclick="setEra(2)">
+        <svg class="era-ico" viewBox="0 0 28 28"><path d="M5 20 Q14 4 23 10 M7 22 L21 8 M17 7 L23 10 L19 15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+        <span class="era-yr">9TH–3RD C. BCE</span>
+        <span class="era-name">Early Scythians</span>
+        <span class="era-short">Central Asia riders &amp; Golden Man</span>
+      </button>
+
+      <button class="era-node" id="era3" style="--era-col:#047857;" onclick="setEra(3)">
+        <svg class="era-ico" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><polygon points="14,6 16,12 22,14 16,16 14,22 12,16 6,14 12,12" fill="currentColor"/></svg>
+        <span class="era-yr">8TH–13TH C.</span>
+        <span class="era-name">Islamic Golden Age</span>
+        <span class="era-short">Algebra, optics &amp; scientific method</span>
+      </button>
+
+      <button class="era-node" id="era4" style="--era-col:#1D4ED8;" onclick="setEra(4)">
+        <svg class="era-ico" viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="9" y1="11" x2="19" y2="11" stroke="currentColor" stroke-width="2"/><line x1="9" y1="16" x2="19" y2="16" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="era-yr">14TH–17TH C.</span>
+        <span class="era-name">Renaissance</span>
+        <span class="era-short">1440 Printing Press, art &amp; astronomy</span>
+      </button>
+
+      <button class="era-node" id="era5" style="--era-col:#B91C1C;" onclick="setEra(5)">
+        <svg class="era-ico" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 3v4M14 21v4M3 14h4M21 14h4M6 6l3 3M19 19l3 3M22 6l-3 3M9 19l-3 3" stroke="currentColor" stroke-width="2.2"/></svg>
+        <span class="era-yr">18TH–19TH C.</span>
+        <span class="era-name">Industrial Rev.</span>
+        <span class="era-short">Steam, factories &amp; electric grids</span>
+      </button>
+
+      <button class="era-node" id="era6" style="--era-col:#7C3AED;" onclick="setEra(6)">
+        <svg class="era-ico" viewBox="0 0 28 28"><rect x="7" y="7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="14" r="3" fill="currentColor"/><path d="M11 3v4M17 3v4M11 21v4M17 21v4M3 11h4M3 17h4M21 11h4M21 17h4" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="era-yr">TODAY</span>
+        <span class="era-name">Digital &amp; AI Era</span>
+        <span class="era-short">8B linked minds, rockets &amp; AI</span>
+      </button>
+    </div>
+
+    <div class="era-spotlight m-item d4">
+      <div>
+        <span class="era-spot-badge" id="esBadge">ERA 01 / THE BEGINNING</span>
+        <h3 class="era-spot-title" id="esTitle">Adam &amp; Eve — The First Human Chapter</h3>
+        <p class="era-spot-desc" id="esDesc">
+          Humanity begins with two conscious beings gifted with language, curiosity, empathy, and free moral choice—the spark that separated human culture from pure animal instinct and began every story, family, and civilization that followed.
+        </p>
+      </div>
+      <div class="era-spot-stat">
+        <div class="era-spot-num" id="esNum">1 FAMILY</div>
+        <div class="era-spot-cap" id="esCap">Every person alive today traces back to one shared human origin—speaking 7,000+ languages with the exact same brain blueprint.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: HUMAN BRAIN VS NVIDIA GB200 NVL72 RACK — WHO COMPUTES BETTER?! -->
+  <section class="slide s10" data-title="Human Brain vs. NVIDIA GB200 Rack">
+    <div class="s10-diag-nvidia"></div>
+    <div class="kicker m-item d1" style="color:var(--volt); position:relative; z-index:2;"><span class="kicker-bar"></span>10 / THE ULTIMATE COMPUTE SHOWDOWN</div>
+    <h2 class="slide-h2 m-item d2" style="position:relative; z-index:2;">
+      <span style="color:var(--coral);">20 WATTS</span> VS. <span style="color:var(--nvidia);">120,000 WATTS</span>
+    </h2>
+    <p class="deck-lead m-item d2" style="color:#CBD5E1; position:relative; z-index:2; max-width:74ch;">
+      We just built monster AI supercomputers—so let's put one <strong>NVIDIA GB200 NVL72 rack</strong> head-to-head against the <strong>1.4 kg brain</strong> sitting between your ears.
+    </p>
+
+    <div class="vs-arena m-item d3">
+      <div class="vs-side vs-brain">
+        <div style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--coral);">BIOLOGICAL HARDWARE</div>
+        <div class="vs-mega" style="color:#FFFFFF;">20 W</div>
+        <div style="font-size:13px; color:#FED7AA;">Same electricity as <strong>one dim lightbulb</strong>—fueled by a single meal!</div>
+        <div class="vs-metrics">
+          <div class="vs-m"><strong>~1 Exaflop</strong>Conceptual neural ops/s</div>
+          <div class="vs-m"><strong>1.4 kg · 1.2 L</strong>Zero fans, self-repairing</div>
+          <div class="vs-m"><strong>Event-Driven</strong>Neurons fire ONLY when needed</div>
+          <div class="vs-m"><strong>Wins At:</strong>Common sense, feeling, 1-shot learning</div>
+        </div>
+      </div>
+
+      <div class="vs-bolt">VS</div>
+
+      <div class="vs-side vs-nvidia">
+        <div style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--nvidia);">1× NVIDIA GB200 NVL72 RACK</div>
+        <div class="vs-mega" style="color:var(--nvidia);">120,000 W</div>
+        <div style="font-size:13px; color:#D9F99D;"><strong>6,000× more power</strong> than a human brain—needs liquid cooling &amp; 100 homes' power!</div>
+        <div class="vs-metrics">
+          <div class="vs-m"><strong>1.4 EF (FP4)</strong>5.76 PF in full FP32 math</div>
+          <div class="vs-m"><strong>~3,000 kg</strong>72 Blackwell GPUs + 36 CPUs</div>
+          <div class="vs-m"><strong>130 TB/s Fabric</strong>Brute-force synchronous matrix math</div>
+          <div class="vs-m"><strong>Wins At:</strong>Instant math, zero fatigue, trillion-word recall</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Power Calculator! -->
+    <div class="power-sim m-item d4">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--volt); margin-bottom:5px;">SIMULATE WITH NVIDIA RACKS:</div>
+        <div class="scale-tabs">
+          <button class="scale-btn active" id="sc1" onclick="setScale(0)">1 Brain (FP4)</button>
+          <button class="scale-btn" id="sc2" onclick="setScale(1)">1 Brain (FP32)</button>
+          <button class="scale-btn" id="sc3" onclick="setScale(2)">30 Classmates</button>
+          <button class="scale-btn" id="sc4" onclick="setScale(3)">All 8B Humans</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display); font-weight:900; font-size:clamp(1.1rem, 1.75vw, 1.48rem); color:#FFFFFF;" id="simHeadline">
+          120 kW (1 GB200 Rack) = <span style="color:var(--nvidia);">6,000× MORE ELECTRICITY</span> than your 20W brain!
+        </div>
+        <div style="font-size:12.5px; color:#CBD5E1; margin-top:2px;" id="simDetail">
+          Even at low-precision AI math (FP4), silicon burns 6,000× more energy—because biological synapses store memory and compute in the exact same spot.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: CLOSING — WELCOME TO HUMANITY! -->
+  <section class="slide s11" data-title="Closing — Welcome to Humanity">
+    <div class="kicker m-item d1" style="color:var(--volt);"><span class="kicker-bar"></span>11 / FINAL MESSAGE TO OUR VISITORS</div>
+    <h1 class="giant-h1 m-item d2">
+      WE ARE IMPERFECT.<br>
+      WE ARE <span style="color:var(--volt);">CURIOUS.</span>
+    </h1>
+    <p class="deck-lead m-item d3" style="color:#CBD5E1; margin-top:10px;">
+      If you fly home tonight and your commanders ask what humans are really like—tell them three things:
+    </p>
+
+    <div class="s11-takeaways m-item d4">
+      <div class="tk-slab">
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--volt); font-weight:800; margin-bottom:5px;">01 / OUR ENGINE</div>
+        <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:900; margin-bottom:4px;">20-Watt Biological Genius</h3>
+        <p style="font-size:13px; color:#CBD5E1; line-height:1.4;">86 billion neurons that invent science, feel heartbreak, get tricked by optical illusions, and beat 120 kW server racks on efficiency.</p>
+      </div>
+      <div class="tk-slab coral">
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--coral); font-weight:800; margin-bottom:5px;">02 / OUR FUEL</div>
+        <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:900; margin-bottom:4px;">Dopamine, Gratitude &amp; Care</h3>
+        <p style="font-size:13px; color:#CBD5E1; line-height:1.4;">Craving can trap us—yet gratitude (<strong>mPFC</strong>) and active compassion (<strong>VS + mOFC</strong>) turn strangers into civilizations.</p>
+      </div>
+      <div class="tk-slab sky">
+        <div style="font-family:var(--font-mono); font-size:11px; color:#38BDF8; font-weight:800; margin-bottom:5px;">03 / OUR STORY</div>
+        <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:900; margin-bottom:4px;">From First Breath to the Stars</h3>
+        <p style="font-size:13px; color:#CBD5E1; line-height:1.4;">From Adam &amp; Eve, Cheops, Scythian riders, the Islamic Golden Age &amp; Renaissance to AI—we never stop building.</p>
+      </div>
+    </div>
+
+    <div class="m-item d5" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; border-top:1.5px solid rgba(255,255,255,0.16); padding-top:16px;">
+      <div>
+        <div style="font-family:var(--font-display); font-weight:900; font-size:1.45rem; color:#FFFFFF;">THANK YOU FOR VISITING EARTH.</div>
+        <div style="font-size:13.5px; color:var(--volt); font-weight:600;">Questions from Kyoto—or from another galaxy—are welcome!</div>
+      </div>
+      <button onclick="goSlide(11)" style="border:1.5px solid var(--volt); background:transparent; color:var(--volt); font-family:var(--font-mono); font-size:11.5px; font-weight:800; padding:8px 16px; cursor:pointer;">VIEW APA SOURCES →</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: ACADEMIC SOURCES (APA 7TH — CLEAN EDITORIAL COLUMNS) -->
+  <section class="slide s12" data-title="Academic Sources (APA 7th)">
+    <div class="kicker m-item d1" style="color:var(--cobalt);"><span class="kicker-bar"></span>12 / VERIFIED SOURCES &amp; DATA</div>
+    <h2 class="slide-h2 m-item d2" style="margin-bottom:12px;">ACADEMIC REFERENCES (APA 7TH)</h2>
+    <div class="apa-cols m-item d3">
+      <div class="apa-row"><strong>Atkinson, R. C., &amp; Shiffrin, R. M. (1968).</strong> Human memory: A proposed system and its control processes. <em>Psychology of Learning and Motivation</em>, 2, 89–195.</div>
+      <div class="apa-row"><strong>Bartlett, F. C. (1932).</strong> <em>Remembering: A study in experimental and social psychology</em>. Cambridge University Press.</div>
+      <div class="apa-row"><strong>Damasio, A. R. (1996).</strong> The somatic marker hypothesis and the prefrontal cortex. <em>Phil. Trans. Royal Society B</em>, 351(1346), 1413–1420.</div>
+      <div class="apa-row"><strong>Ebbinghaus, H. (1913).</strong> <em>Memory: A contribution to experimental psychology</em> (Original work published 1885). Teachers College, Columbia Univ.</div>
+      <div class="apa-row"><strong>Ekman, P. (1992).</strong> An argument for basic emotions. <em>Cognition and Emotion</em>, 6(3–4), 169–200.</div>
+      <div class="apa-row"><strong>Fox, G. R., Kaplan, J., Damasio, H., &amp; Damasio, A. (2015).</strong> Neural correlates of gratitude. <em>Frontiers in Psychology</em>, 6, 1491.</div>
+      <div class="apa-row"><strong>Frederick, S. (2005).</strong> Cognitive reflection and decision making. <em>Journal of Economic Perspectives</em>, 19(4), 25–42.</div>
+      <div class="apa-row"><strong>Gruber, M. J., Gelman, B. D., &amp; Ranganath, C. (2014).</strong> States of curiosity modulate hippocampus-dependent learning via the dopaminergic circuit. <em>Neuron</em>, 84(2), 486–496.</div>
+      <div class="apa-row"><strong>Harlow, J. M. (1868).</strong> Recovery from the passage of an iron bar through the head. <em>Pub. Massachusetts Medical Society</em>, 2, 327–347.</div>
+      <div class="apa-row"><strong>Kahneman, D. (2011).</strong> <em>Thinking, fast and slow</em>. Farrar, Straus and Giroux.</div>
+      <div class="apa-row"><strong>Klimecki, O. M., Leiberg, S., Ricard, M., &amp; Singer, T. (2014).</strong> Differential pattern of functional brain plasticity after compassion and empathy training. <em>SCAN</em>, 9(6), 873–879.</div>
+      <div class="apa-row"><strong>KUAS (2026).</strong> <em>Talking to Aliens Group Project &amp; Liberal Arts Seminar Materials</em>. Kyoto University of Advanced Science.</div>
+      <div class="apa-row"><strong>Miller, G. A. (1956).</strong> The magical number seven, plus or minus two. <em>Psychological Review</em>, 63(2), 81–97.</div>
+      <div class="apa-row"><strong>NVIDIA Corporation (2024–2025).</strong> <em>NVIDIA GB200 NVL72 Architecture Technical Brief</em> (120 kW rack power, 1.4 Exaflops FP4 AI compute).</div>
+      <div class="apa-row"><strong>Popper, K. (1963).</strong> <em>Conjectures and refutations: The growth of scientific knowledge</em>. Routledge.</div>
+      <div class="apa-row"><strong>Sagan, C., et al. (1978).</strong> <em>Murmurs of Earth: The Voyager interstellar record</em>. Random House.</div>
+      <div class="apa-row"><strong>Schachter, S., &amp; Singer, J. (1962).</strong> Cognitive, social, and physiological determinants of emotional state. <em>Psychological Review</em>, 69(5), 379–399.</div>
+      <div class="apa-row"><strong>Scoville, W. B., &amp; Milner, B. (1957).</strong> Loss of recent memory after bilateral hippocampal lesions. <em>J. Neurology, Neurosurgery &amp; Psychiatry</em>, 20(1), 11–21.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PRESENTER HUD, NOTES DRAWER & OVERVIEW GRID -->
+<nav class="hud">
+  <div class="hud-pill">
+    <button class="hud-btn" id="btnPrev">◀</button>
+    <span class="hud-count" id="slideCounter">01 / 12</span>
+    <button class="hud-btn" id="btnNext">▶</button>
+  </div>
+  <div class="hud-pill">
+    <span class="hud-title" id="hudTitle">Guide to Humans</span>
+    <button class="hud-btn" id="btnGrid">GRID [G]</button>
+    <button class="hud-btn" id="btnNotes">SCRIPT [N]</button>
+    <button class="hud-btn" id="btnLaser">LASER [P]</button>
+    <button class="hud-btn" id="btnPrint">PDF</button>
+    <button class="hud-btn" id="btnFull">FULL [F]</button>
+  </div>
+</nav>
+
+<aside class="notes-drawer" id="notesDrawer">
+  <div class="notes-head"><span id="notesHeader">SPEAKER SCRIPT</span><button class="hud-btn" onclick="toggleNotes()">✕</button></div>
+  <div class="notes-body" id="notesBody"></div>
+</aside>
+
+<div class="grid-modal" id="gridModal">
+  <div style="display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h3 style="font-family:var(--font-display); font-size:1.5rem; font-weight:900; text-transform:uppercase;">Jump to Any Slide (12 Slides)</h3>
+    <button class="hud-btn" style="border:1px solid var(--volt); color:var(--volt);" onclick="toggleGrid()">CLOSE [G]</button>
+  </div>
+  <div class="grid-cards" id="gridCards"></div>
+</div>
+
+<!-- ==========================================================================
+     INTERACTIVE DECK + 3D BRAIN CONTROLLER
+     ========================================================================== -->
+<script type="module">
+  import { Brain3DStage } from './js/brain3d.js';
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const stageEl = document.getElementById('stage3d');
+  const stageLabel = document.getElementById('stageLabel');
+  const stageDot = document.getElementById('stageDot');
+  const progressBar = document.getElementById('progressBar');
+  const slideCounter = document.getElementById('slideCounter');
+  const hudTitle = document.getElementById('hudTitle');
+  const btnSplit = document.getElementById('btnSplit');
+  const splitSlider = document.getElementById('splitSlider');
+  const btnMri = document.getElementById('btnMri');
+  const btnHead = document.getElementById('btnHead');
+  const btnReset3d = document.getElementById('btnReset3d');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesHeader = document.getElementById('notesHeader');
+  const notesBody = document.getElementById('notesBody');
+  const gridModal = document.getElementById('gridModal');
+  const gridCards = document.getElementById('gridCards');
+  const spotlight = document.getElementById('spotlight');
+
+  const stage3d = new Brain3DStage(
+    document.getElementById('brainCanvas'),
+    document.getElementById('pinLayer')
+  );
+
+  // Per-slide 3D Brain presets (Slides 03–08 use live 3D Brain; Slides 01, 02, 09, 10, 11, 12 are full-canvas editorial!)
+  const SLIDE_PRESETS = [
+    { mode: 'hidden' }, // 01 Cover (Voyager + General Data)
+    { mode: 'hidden' }, // 02 Q1: What Is Science?
+    // 03 Q2: Brain Thinking vs Feeling (Starts with Translucent Human Head!)
+    {
+      mode: 'brain', darkStage: false, yaw: 1.18, pitch: 0.05, dist: 6.95, panY: -0.22, autoRotate: 0.06,
+      split: 0.0, headVis: 1.0, headOpen: 0.0, mri: false, highlight: 'overview',
+      label: 'HUMAN HEAD & 86B-NEURON BRAIN', dot: '#2563EB',
+      pins: [
+        { title: 'Cerebral Cortex', sub: 'New Brain · Thinking', pos: [0.48, 0.92, 0.35], attach: 'left' },
+        { title: 'Cerebellum', sub: 'Balance & Skill', pos: [0.38, -0.58, -1.04], attach: 'core', variant: 'amber' },
+        { title: 'Brainstem', sub: 'Old Brain · Reflexes', pos: [0.0, -1.28, -0.36], attach: 'core', variant: 'amber' }
+      ]
+    },
+    // 04 Q4: All 5+1 Senses (Starts on Sight — Occipital V1!)
+    {
+      mode: 'brain', darkStage: true, yaw: 2.50, pitch: 0.14, dist: 5.55, panY: -0.02, autoRotate: 0.05,
+      split: 0.22, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'vision',
+      label: 'SENSE 01 · SIGHT (OCCIPITAL V1)', dot: '#0284C7',
+      pins: [
+        { title: 'Occipital Cortex (V1)', sub: 'Rear Visual Builder', pos: [0.32, 0.06, -1.26], attach: 'left', variant: 'sky' },
+        { title: 'Thalamus (LGN)', sub: 'Visual Relay Switch', pos: [-0.18, 0.02, -0.08], attach: 'core', variant: 'sky' }
+      ]
+    },
+    // 05 Q3: Full Emotion Switchboard (Starts on Excited — NAcc + Amygdala!)
+    {
+      mode: 'brain', darkStage: true, yaw: 0.68, pitch: 0.12, dist: 5.70, panY: -0.04, autoRotate: 0.05,
+      split: 0.86, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'excited',
+      label: 'FEELING · EXCITED (NAcc + AMYGDALA)', dot: '#FFB703',
+      pins: [
+        { title: 'Nucleus Accumbens', sub: 'Thrill & Dopamine Surge', pos: [0.22, -0.06, 0.42], attach: 'core', variant: 'amber' },
+        { title: 'Amygdala', sub: 'Fast Heartbeat Trigger', pos: [-0.34, -0.40, 0.24], attach: 'core', variant: 'rose' }
+      ]
+    },
+    // 06 Gratitude (mPFC + ACC — Split Open Brain in MRI!)
+    {
+      mode: 'brain', darkStage: true, yaw: 0.78, pitch: 0.10, dist: 5.75, panY: -0.04, autoRotate: 0.05,
+      split: 0.88, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'gratitude',
+      label: 'GRATITUDE · mPFC & ACC (MIDLINE)', dot: '#059669',
+      pins: [
+        { title: 'mPFC (Medial PFC)', sub: 'Social Value & Thanks', pos: [0.12, 0.24, 0.96], attach: 'left', variant: 'emerald' },
+        { title: 'ACC (Anterior Cingulate)', sub: 'Fox, Kaplan & Damasio (2015)', pos: [-0.10, 0.36, 0.44], attach: 'right', variant: 'amber' }
+      ]
+    },
+    // 07 Dopamine & Addiction (SN/VTA -> NAcc -> PFC!)
+    {
+      mode: 'brain', darkStage: true, yaw: 0.70, pitch: 0.12, dist: 5.70, panY: -0.05, autoRotate: 0.06,
+      split: 0.88, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'dopamine',
+      label: 'DOPAMINE HIGHWAY · SN/VTA → NAcc → PFC', dot: '#FF2E63',
+      pins: [
+        { title: 'Midbrain SN/VTA', sub: 'Fires Dopamine Signal', pos: [-0.14, -0.46, -0.14], attach: 'core', variant: 'amber' },
+        { title: 'Nucleus Accumbens (NAcc)', sub: 'Craving & Addiction Core', pos: [0.22, -0.06, 0.42], attach: 'core', variant: 'magenta' },
+        { title: 'Prefrontal Cortex', sub: 'Habit & Impulse Loop', pos: [0.42, 0.24, 1.00], attach: 'left', variant: 'rose' }
+      ]
+    },
+    // 08 Q5: How Memory Works (Hippocampus!) — Open Brain in MRI mode so the curved Hippocampus shines cleanly!
+    {
+      mode: 'brain', darkStage: true, yaw: 0.88, pitch: 0.16, dist: 5.65, panY: -0.05, autoRotate: 0.06,
+      split: 0.88, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'memory',
+      label: 'MEMORY · HIPPOCAMPUS & AMYGDALA', dot: '#6366F1',
+      pins: [
+        { title: 'Hippocampus', sub: 'Saves New Facts (Patient H.M.)', pos: [0.36, -0.26, -0.20], attach: 'core', variant: 'violet' },
+        { title: 'Amygdala', sub: 'Emotional Priority Tag', pos: [-0.34, -0.36, 0.24], attach: 'core', variant: 'rose' }
+      ]
+    },
+    { mode: 'hidden' }, // 09 Human History Odyssey
+    { mode: 'hidden' }, // 10 Brain vs NVIDIA GB200
+    { mode: 'hidden' }, // 11 Closing
+    { mode: 'hidden' }  // 12 Sources
+  ];
+
+  // Speaker Notes
+  const SPEAKER_NOTES = [
+    "Welcome to Earth! You already flew past our planet—so let's skip astronomy and hand you the honest manual to HUMANS: 8 billion units sharing 99.9% identical DNA, powered by a 1.4 kg, 20-watt skull computer with 86 billion neurons, plus the Voyager Golden Record we sent out in 1977.",
+    "Question 1: What is science? Humans are great at fooling themselves, so science uses a strict 5-step loop—Ask, Bet, Measure, Try to Break It, Repeat. Karl Popper's rule is falsifiability: Einstein risked being proven wrong in the 1919 eclipse test and passed. If an idea can never fail, it's not science.",
+    "[Click all 4 tabs on the 3D Brain!] Question 2: How do we think? Watch the translucent human head open into our brain. Outer dlPFC handles willpower and slow System 2 logic—test the 1,100 yen bat & ball trap! Specific thinking splits across Broca's speech hub, Parietal math, and Cerebellum motor skills—while deep inside sits our fast feeling core.",
+    "[Click all 5 sense tabs!] Question 4: All human senses in one place! Sight wires 120 million light cells through the Thalamus to the rear Occipital lobe (click Verify on the Ebbinghaus illusion!). Hearing hits Temporal, Taste hits Insula, Touch & balance hit Parietal + Cerebellum (why VR makes us dizzy). And Smell? The rebel sense—wires straight into Amygdala & Hippocampus, skipping the Thalamus!",
+    "[Click all 5 emotion buttons!] Question 3: What happens inside when you feel? Excited surges NAcc + Adrenaline (same pounding heart as fear—context flips the label!). Sad lights up subgenual ACC (Brodmann 25). Afraid fires a 12ms Amygdala alarm. Empathy mirrors pain in Anterior Insula & burns out—while Compassion activates reward hubs (VS + mOFC) and energizes you!",
+    "Now we split the brain open in MRI mode for Gratitude. Outer prefrontal cortex is willpower—it tires out. Genuine gratitude lights up the hidden INNER midline: Medial Prefrontal Cortex (mPFC) and Anterior Cingulate Cortex (ACC)—proven in Fox, Kaplan & Damasio's 2015 fMRI study.",
+    "Here is humanity's biggest hack—and bug: Dopamine! It's NOT pleasure; it's CRAVING. Midbrain SN/VTA fires dopamine into Nucleus Accumbens BEFORE the reward. In curiosity, that boosts learning to 70.6% (Gruber et al., 2014). But unpredictable TikTok/slot rewards hijack it, receptors drop (tolerance), and humans keep scrolling just to feel normal.",
+    "Question 5: How does memory work? Your Hippocampus consolidates new facts—proven by Patient H.M. in 1953. Short-term holds ~7 items for 20s; without review, Ebbinghaus's 1885 cliff drops recall from 58% to 21% in 30 days—and Bartlett showed we rewrite memories every time we tell them.",
+    "[Click through the 7 eras!] Who are humans? Starting from our first beginnings with Adam & Eve, watch how the exact same 1.4 kg brain scaled up: organizing 100,000+ builders for the Pyramid of Cheops, Early Scythian/Saka riders in Central Asia mastering composite bows & the Golden Man metallurgy, the Islamic Golden Age inventing algebra & experimental optics, the Renaissance printing press, the Industrial Revolution, and today's digital & AI era.",
+    "[Click all 4 Power Simulator buttons!] Finally: let's put our 20-watt brain head-to-head against a state-of-the-art NVIDIA GB200 NVL72 rack! One rack burns 120,000 watts—6,000× more electricity than your brain for ~1.4 Exaflops FP4 (or 1,000,000× more in full FP32!). Simulating all 8 billion human brains on NVIDIA racks would demand 960 TERAWATTS—50× all electricity humanity produces! NVIDIA wins speed; the brain wins efficiency, feeling, and consciousness.",
+    "Three things to tell your alien commanders: we run 20-watt biological genius, we're wired for curiosity, gratitude, and compassion, and from our first footsteps to silicon AI, we never stop building. Thank you—questions from Kyoto or from space are welcome!",
+    "All peer-reviewed neuroscience, psychology, history, and NVIDIA hardware specifications cited in APA 7th format."
+  ];
+
+  let current = 0;
+  let activePreset = SLIDE_PRESETS[0];
+
+  function syncDockUI() {
+    splitSlider.value = Math.round(stage3d.targetSplit * 100);
+    const isOpen = stage3d.targetSplit > 0.35;
+    btnSplit.textContent = isOpen ? 'CLOSE BRAIN' : 'OPEN BRAIN';
+    btnSplit.classList.toggle('active', isOpen);
+    btnMri.classList.toggle('active', stage3d.mriMode);
+    stageEl.classList.toggle('mri-active', stage3d.visible && stage3d.mriMode);
+    btnHead.classList.toggle('active', stage3d.targetHead > 0.3);
+  }
+
+  function applySlide(idx, instant = false) {
+    const next = Math.max(0, Math.min(total - 1, idx));
+    const dir = next >= current ? 1 : -1;
+    const prevIdx = current;
+    current = next;
+
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev-out', 'next-out', 'from-prev');
+      if (i === current) {
+        if (!instant && dir < 0) {
+          s.classList.add('from-prev');
+          void s.offsetWidth;
+          s.classList.remove('from-prev');
+        }
+        s.classList.add('active');
+      } else if (!instant && i === prevIdx) {
+        s.classList.add(dir > 0 ? 'prev-out' : 'next-out');
+      }
+    });
+
+    const numStr = String(current + 1).padStart(2, '0');
+    slideCounter.textContent = `${numStr} / ${String(total).padStart(2, '0')}`;
+    hudTitle.textContent = slides[current].dataset.title || '';
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+    notesHeader.textContent = `SPEAKER SCRIPT · SLIDE ${numStr}`;
+    notesBody.textContent = SPEAKER_NOTES[current] || '';
+    document.querySelectorAll('.grid-card').forEach((c, i) => c.classList.toggle('current', i === current));
+
+    activePreset = SLIDE_PRESETS[current];
+    if (activePreset.mode === 'hidden') {
+      stageEl.classList.remove('visible');
+      stage3d.applyPreset(activePreset, instant);
+    } else {
+      stageEl.classList.add('visible');
+      stageEl.classList.toggle('dark-stage', !!activePreset.darkStage);
+      stageLabel.textContent = activePreset.label || '';
+      stageDot.style.background = activePreset.dot || '#C8FF2E';
+      stage3d.applyPreset(activePreset, instant);
+      syncDockUI();
+    }
+
+    // Reset slide interactive tabs visually when arriving
+    if (current === 2) window.setBrainMode('head', true);
+    if (current === 3) window.setSenseTab('vision', true);
+    if (current === 4) window.setEmotion('excited', true);
+  }
+
+  window.goSlide = (idx) => applySlide(idx, false);
+  window.toggleNotes = () => notesDrawer.classList.toggle('open');
+  window.toggleGrid = () => gridModal.classList.toggle('open');
+
+  // --- SLIDE 03: BRAIN THINKING VS SPECIFIC VS FEELING SWITCHER ---
+  window.setBrainMode = (mode, silent = false) => {
+    ['brHead', 'brGeneral', 'brSpecific', 'brFeeling'].forEach(id => document.getElementById(id).classList.remove('active'));
+    const k = document.getElementById('bfKicker');
+    const t = document.getElementById('bfTitle');
+    const b = document.getElementById('bfBody');
+
+    const map = {
+      head: {
+        id: 'brHead', kicker: 'LAYERED HARDWARE · 86 BILLION NEURONS',
+        title: 'New Thinking Cortex Wrapped Over an Ancient Survival Core',
+        body: 'Deep inside sits our <strong>Old Brain</strong> (brainstem + cerebellum) handling breathing and reflexes. Folded over top is the <strong>Cerebral Cortex</strong>—wrinkled into ridges (gyri) and grooves (sulci) to pack maximum brainpower inside a human skull.',
+        preset: SLIDE_PRESETS[2]
+      },
+      general: {
+        id: 'brGeneral', kicker: 'GENERAL THINKING · DORSOLATERAL PFC (dlPFC)',
+        title: 'Willpower, Planning & Slow Logical Control',
+        body: 'Right behind your forehead sits the <strong>dlPFC</strong>—the CEO of the brain. It runs Kahneman’s slow <strong>System 2</strong> (solving <code>17 × 24</code>), overrides impulses, and plans decades ahead. When Phineas Gage lost this region in 1848, his self-control vanished.',
+        preset: {
+          mode: 'brain', darkStage: false, yaw: 0.54, pitch: 0.14, dist: 5.35, panY: 0.02, autoRotate: 0.06,
+          split: 0.0, headVis: 0.0, headOpen: 1.0, mri: false, highlight: 'thinking_general',
+          label: 'GENERAL THINKING · dlPFC (WILLPOWER)', dot: '#2563EB',
+          pins: [{ title: 'dlPFC (Prefrontal Cortex)', sub: 'System 2 Logic & Willpower', pos: [0.56, 0.44, 1.08], attach: 'left' }]
+        }
+      },
+      specific: {
+        id: 'brSpecific', kicker: 'SPECIALIZED THINKING · LANGUAGE, MATH & MOTOR SKILL',
+        title: 'Dedicated Hardware for Speech, Numbers & Physical Mastery',
+        body: 'Different tasks run on specialized modules: <strong>Broca’s Area</strong> (amber) builds grammar & speech, the <strong>Posterior Parietal Lobe</strong> (violet) calculates math & 3D space, and the <strong>Cerebellum</strong> (teal) automates piano, sports & balance.',
+        preset: {
+          mode: 'brain', darkStage: false, yaw: 1.25, pitch: 0.12, dist: 5.40, panY: 0.0, autoRotate: 0.05,
+          split: 0.0, headVis: 0.0, headOpen: 1.0, mri: false, highlight: 'thinking_specific',
+          label: 'SPECIFIC THINKING · SPEECH, MATH & SKILL', dot: '#F59E0B',
+          pins: [
+            { title: 'Broca’s Area', sub: 'Language & Speech', pos: [0.78, 0.10, 0.54], attach: 'left', variant: 'amber' },
+            { title: 'Parietal Cortex', sub: 'Math & Spatial Logic', pos: [0.46, 0.78, -0.48], attach: 'left', variant: 'violet' },
+            { title: 'Cerebellum', sub: 'Automated Motor Skills', pos: [0.42, -0.62, -0.86], attach: 'core', variant: 'emerald' }
+          ]
+        }
+      },
+      feeling: {
+        id: 'brFeeling', kicker: 'FEELING ENGINE · DEEP LIMBIC SYSTEM',
+        title: 'Fast Emotional Core Inside the Folded Hemispheres',
+        body: 'Crack the brain open and you meet our emotional hardware: the <strong>Amygdala</strong> (instant threat & excitement), <strong>Insula</strong> (gut feelings & empathy), and <strong>vmPFC</strong> (turning emotions into real-world decisions — Damasio, 1996).',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.66, pitch: 0.12, dist: 5.65, panY: -0.04, autoRotate: 0.05,
+          split: 0.86, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'feeling_core',
+          label: 'FEELING CORE · AMYGDALA, INSULA & vmPFC', dot: '#FF5436',
+          pins: [
+            { title: 'Amygdala', sub: 'Instant Emotion Alarm', pos: [-0.34, -0.40, 0.24], attach: 'core', variant: 'rose' },
+            { title: 'Anterior Insula', sub: 'Body Feelings & Empathy', pos: [0.52, -0.04, 0.26], attach: 'left', variant: 'rose' },
+            { title: 'vmPFC', sub: 'Gut-Check Decisions', pos: [0.18, -0.22, 0.82], attach: 'left', variant: 'amber' }
+          ]
+        }
+      }
+    }[mode];
+
+    document.getElementById(map.id).classList.add('active');
+    k.textContent = map.kicker; t.textContent = map.title; b.innerHTML = map.body;
+    if (!silent) {
+      activePreset = map.preset;
+      stageEl.classList.toggle('dark-stage', !!map.preset.darkStage);
+      stageLabel.textContent = map.preset.label;
+      stageDot.style.background = map.preset.dot;
+      stage3d.applyPreset(map.preset);
+      syncDockUI();
+    }
+  };
+
+  // --- SLIDE 04: ALL 5+1 SENSES LIVE SWITCHER ---
+  window.setSenseTab = (sense, silent = false) => {
+    const colors = { vision: 'var(--sky)', hearing: 'var(--violet)', smell: 'var(--coral)', taste: '#EC4899', touch: 'var(--teal)' };
+    const ids = { vision: 'stVision', hearing: 'stHearing', smell: 'stSmell', taste: 'stTaste', touch: 'stTouch' };
+    Object.values(ids).forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('active'); el.style.background = '#FFFFFF'; el.style.color = 'var(--ink)';
+    });
+    const act = document.getElementById(ids[sense]);
+    act.classList.add('active'); act.style.background = colors[sense]; act.style.color = '#FFFFFF';
+
+    const data = {
+      vision: {
+        route: 'ROUTE: EYES (120M LIGHT CELLS) → THALAMUS (LGN) → REAR OCCIPITAL V1',
+        title: 'Sight: The Brain Invents Half of What You See',
+        body: 'Over 120 million light cells per eye flip the world upside down and wire it all the way to the <strong>back of the skull (Occipital V1)</strong>. Your brain guesses size, color, and depth using context—so illusions trick it easily!',
+        preset: SLIDE_PRESETS[3]
+      },
+      hearing: {
+        route: 'ROUTE: INNER-EAR HAIR CELLS → THALAMUS (MGN) → TEMPORAL AUDITORY CORTEX',
+        title: 'Hearing: Air Vibrations Turned into Music & Language',
+        body: 'Sound waves bend microscopic <strong>hair cells</strong> inside the ear, firing electrical spikes through the central <strong>Thalamus</strong> to the upper Temporal Lobe so humans decode voices, danger, and melodies in milliseconds.',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 1.24, pitch: 0.12, dist: 5.55, panY: -0.02, autoRotate: 0.05,
+          split: 0.34, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'hearing',
+          label: 'SENSE 02 · HEARING (AUDITORY CORTEX)', dot: '#7C3AED',
+          pins: [
+            { title: 'Auditory Cortex', sub: 'Temporal Lobe Sound Map', pos: [0.82, -0.08, 0.04], attach: 'left', variant: 'violet' },
+            { title: 'Thalamus (MGN)', sub: 'Audio Relay Switch', pos: [0.18, 0.0, -0.08], attach: 'core', variant: 'violet' }
+          ]
+        }
+      },
+      smell: {
+        route: 'DIRECT BYPASS: ~400 ODOR RECEPTORS → OLFACTORY BULB → AMYGDALA & HIPPOCAMPUS!',
+        title: 'Smell: The ONLY Sense That Skips the Thalamus!',
+        body: 'Every other sense checks in at the Thalamus first—<strong>not Smell</strong>. Scent molecules plug directly from your nose into your <strong>Amygdala (emotion)</strong> and <strong>Hippocampus (memory)</strong>, which is why one whiff of rain or food teleports you back 10 years!',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.62, pitch: -0.06, dist: 5.65, panY: -0.08, autoRotate: 0.05,
+          split: 0.88, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'smell',
+          label: 'SENSE 03 · SMELL (BYPASSES THALAMUS!)', dot: '#FF5436',
+          pins: [
+            { title: 'Olfactory Bulb', sub: 'Direct Odor Receptors', pos: [0.16, -0.40, 0.96], attach: 'core', variant: 'amber' },
+            { title: 'Amygdala & Hippocampus', sub: 'Instant Scent Flashback', pos: [0.34, -0.36, 0.14], attach: 'core', variant: 'rose' },
+            { title: 'Thalamus (BYPASSED!)', sub: 'Skipped by Smell', pos: [-0.18, 0.08, -0.08], attach: 'core', variant: 'muted' }
+          ]
+        }
+      },
+      taste: {
+        route: 'ROUTE: TONGUE RECEPTORS (5 FLAVORS) → BRAINSTEM → THALAMUS → GUSTATORY INSULA',
+        title: 'Taste: 5 Survival Chemistry Detectors',
+        body: 'Human tongues scan food for <strong>Sweet</strong> (energy), <strong>Salty</strong> (electrolytes), <strong>Umami</strong> (protein), <strong>Sour</strong> (acid), and <strong>Bitter</strong> (poison warning!)—blending inside the <strong>Insula</strong> with smell to create flavor.',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.82, pitch: 0.10, dist: 5.65, panY: -0.04, autoRotate: 0.05,
+          split: 0.82, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'taste',
+          label: 'SENSE 04 · TASTE (GUSTATORY INSULA)', dot: '#EC4899',
+          pins: [
+            { title: 'Gustatory Insula', sub: 'Sweet, Salty, Sour, Bitter, Umami', pos: [0.52, -0.04, 0.24], attach: 'left', variant: 'magenta' },
+            { title: 'Thalamus', sub: 'Flavor Relay Hub', pos: [-0.18, 0.0, -0.06], attach: 'core', variant: 'magenta' }
+          ]
+        }
+      },
+      touch: {
+        route: 'ROUTE: SKIN & MUSCLE SENSORS → THALAMUS → PARIETAL STRIP + CEREBELLUM',
+        title: 'Touch + 6th Sense (Proprioception & VR Sickness)',
+        body: 'Skin tracks pressure, heat, cold & pain along the <strong>Parietal Somatosensory Strip</strong>—while your 6th sense (<strong>Proprioception</strong> + Cerebellum) maps every limb in 3D. Put on a VR headset so eyes see motion while your body sits still → instant motion sickness!',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 1.48, pitch: 0.24, dist: 5.55, panY: 0.0, autoRotate: 0.05,
+          split: 0.24, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'touch',
+          label: 'SENSE 05+06 · TOUCH & BODY MAP', dot: '#0D9488',
+          pins: [
+            { title: 'Somatosensory Strip', sub: 'Pressure, Heat & Pain', pos: [0.44, 0.86, -0.22], attach: 'left', variant: 'emerald' },
+            { title: 'Cerebellum', sub: '6th Sense: Balance & VR', pos: [0.40, -0.62, -0.82], attach: 'core', variant: 'emerald' }
+          ]
+        }
+      }
+    }[sense];
+
+    document.getElementById('shRoute').textContent = data.route;
+    document.getElementById('shTitle').textContent = data.title;
+    document.getElementById('shBody').innerHTML = data.body;
+    if (!silent) {
+      activePreset = data.preset;
+      stageLabel.textContent = data.preset.label;
+      stageDot.style.background = data.preset.dot;
+      stage3d.applyPreset(data.preset);
+      syncDockUI();
+    }
+  };
+
+  // --- SLIDE 05: ALL EMOTIONS IN ONE INTERACTIVE 3D MRI SWITCHBOARD! ---
+  window.setEmotion = (emo, silent = false) => {
+    const styles = {
+      excited:    { id: 'emExcited',    bg: '#FFB703', col: '#0D1117', border: '#FFB703' },
+      sad:        { id: 'emSad',        bg: '#38BDF8', col: '#0D1117', border: '#38BDF8' },
+      fear:       { id: 'emFear',       bg: '#EF4444', col: '#FFFFFF', border: '#EF4444' },
+      empathy:    { id: 'emEmpathy',    bg: '#FB7185', col: '#0D1117', border: '#FB7185' },
+      compassion: { id: 'emCompassion', bg: '#34D399', col: '#0D1117', border: '#34D399' }
+    };
+    Object.values(styles).forEach(s => {
+      const el = document.getElementById(s.id);
+      el.classList.remove('active'); el.style.background = 'rgba(255,255,255,0.06)'; el.style.color = '#E2E8F0';
+    });
+    const st = styles[emo];
+    const btn = document.getElementById(st.id);
+    btn.classList.add('active'); btn.style.background = st.bg; btn.style.color = st.col;
+    document.getElementById('emoReadout').style.borderLeftColor = st.border;
+
+    const map = {
+      excited: {
+        tag: 'STATE 01 · HIGH-AROUSAL THRILL',
+        title: 'Excited = Same Racing Heart as Fear, Flipped by Context!',
+        body: 'When something thrilling happens, your <strong>Nucleus Accumbens (NAcc)</strong> and <strong>Amygdala</strong> surge with dopamine and adrenaline. Schachter &amp; Singer (1962) proved the exact same pounding heart becomes <em>Fear</em> before a tough exam or <em>Excitement</em> before a game!',
+        hub: 'NAcc + Amygdala', chem: 'Dopamine + Adrenaline', eff: 'Energy + Bold Action',
+        preset: SLIDE_PRESETS[4]
+      },
+      sad: {
+        tag: 'STATE 02 · LOSS & HEARTBREAK',
+        title: 'Sadness Hurts Physically Because Pain & Loss Share Wiring',
+        body: 'Deep beneath the front Corpus Callosum sits the <strong>Subgenual ACC (Brodmann 25)</strong>. When humans face grief or rejection, sgACC &amp; Amygdala surge while serotonin drops—slowing the body down to signal the group for social support.',
+        hub: 'sgACC (BA25) + Amygdala', chem: 'Low Serotonin & Dopamine', eff: 'Withdrawal + Reflection',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.78, pitch: 0.08, dist: 5.70, panY: -0.04, autoRotate: 0.05,
+          split: 0.88, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'sad',
+          label: 'FEELING · SADNESS (sgACC + AMYGDALA)', dot: '#38BDF8',
+          pins: [
+            { title: 'Subgenual ACC (BA25)', sub: 'Grief & Heartbreak Hub', pos: [0.12, -0.14, 0.48], attach: 'left', variant: 'sky' },
+            { title: 'Amygdala', sub: 'Emotional Distress', pos: [-0.34, -0.38, 0.24], attach: 'core', variant: 'violet' }
+          ]
+        }
+      },
+      fear: {
+        tag: 'STATE 03 · 12-MILLISECOND SURVIVAL ALARM',
+        title: 'Fear Fires Before Your Conscious Brain Knows What Happened',
+        body: 'Spotting a snake or speeding car triggers the <strong>Amygdala</strong> → <strong>Hypothalamus</strong> → brainstem cascade in 12ms, flooding cortisol and adrenaline to freeze, fight, or flee. Ekman (1992) proved the wide-eyed fear face is universal across all cultures.',
+        hub: 'Amygdala + Hypothalamus', chem: 'Adrenaline + Cortisol', eff: 'Fight, Flight or Freeze',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.62, pitch: 0.12, dist: 5.65, panY: -0.06, autoRotate: 0.05,
+          split: 0.84, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'fear',
+          label: 'FEELING · FEAR ALARM (AMYGDALA → BODY)', dot: '#EF4444',
+          pins: [
+            { title: 'Amygdala', sub: '12ms Threat Detector', pos: [0.34, -0.38, 0.26], attach: 'core', variant: 'rose' },
+            { title: 'Hypothalamus', sub: 'Triggers Cortisol & Pulse', pos: [-0.10, -0.26, 0.16], attach: 'core', variant: 'amber' }
+          ]
+        }
+      },
+      empathy: {
+        tag: 'STATE 04 · EMPATHY FOR PAIN (KLIMECKI ET AL., 2014)',
+        title: 'Empathy Mirrors Someone Else’s Pain — And Causes Burnout',
+        body: 'Watch a friend get hurt and your own <strong>Anterior Insula</strong> and <strong>aMCC</strong> (physical pain network) light up! Feeling someone else’s distress helps you notice trouble—but staying stuck in pure empathy drains your battery fast.',
+        hub: 'Anterior Insula + aMCC', chem: 'Stress / Distress Circuit', eff: 'Shared Pain → Burnout',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.66, pitch: 0.14, dist: 5.70, panY: -0.04, autoRotate: 0.05,
+          split: 0.84, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'empathy',
+          label: 'FEELING · EMPATHY FOR PAIN (AI + aMCC)', dot: '#FB7185',
+          pins: [
+            { title: 'Anterior Insula (AI)', sub: 'Mirrors Physical Pain', pos: [0.52, -0.02, 0.26], attach: 'left', variant: 'rose' },
+            { title: 'aMCC', sub: 'Distress Network', pos: [-0.10, 0.48, 0.06], attach: 'right', variant: 'rose' }
+          ]
+        }
+      },
+      compassion: {
+        tag: 'STATE 05 · ACTIVE COMPASSION (KLIMECKI ET AL., 2014)',
+        title: 'Compassion Flips From Pain to Warmth, Reward & Action!',
+        body: 'Unlike empathy, <strong>active compassion</strong> (wanting to help with calm clarity) switches off pain burnout and illuminates caregiving reward hubs—<strong>Ventral Striatum (NAcc)</strong>, <strong>mOFC</strong> &amp; <strong>pgACC</strong>—actually energizing the helper!',
+        hub: 'Ventral Striatum + mOFC', chem: 'Oxytocin + Reward Warmth', eff: 'Resilient, Helpful Action',
+        preset: {
+          mode: 'brain', darkStage: true, yaw: 0.66, pitch: 0.14, dist: 5.70, panY: -0.04, autoRotate: 0.05,
+          split: 0.84, headVis: 0.0, headOpen: 1.0, mri: true, highlight: 'compassion',
+          label: 'FEELING · COMPASSION (VS + mOFC + pgACC)', dot: '#34D399',
+          pins: [
+            { title: 'Ventral Striatum (NAcc)', sub: 'Caregiving & Reward', pos: [0.20, -0.10, 0.38], attach: 'core', variant: 'emerald' },
+            { title: 'mOFC + pgACC', sub: 'Warmth & Affiliation', pos: [-0.14, -0.22, 0.72], attach: 'right', variant: 'amber' }
+          ]
+        }
+      }
+    }[emo];
+
+    document.getElementById('erTag').textContent = map.tag;
+    document.getElementById('erTag').style.color = st.border;
+    document.getElementById('erTitle').textContent = map.title;
+    document.getElementById('erBody').innerHTML = map.body;
+    document.getElementById('erHub').textContent = map.hub;
+    document.getElementById('erChem').textContent = map.chem;
+    document.getElementById('erEffect').textContent = map.eff;
+
+    if (!silent) {
+      activePreset = map.preset;
+      stageLabel.textContent = map.preset.label;
+      stageDot.style.background = map.preset.dot;
+      stage3d.applyPreset(map.preset);
+      syncDockUI();
+    }
+  };
+
+  // --- SLIDE 09: 7-ERA HUMAN HISTORY SPOTLIGHT ---
+  const ERAS = [
+    { badge: 'ERA 01 / ORIGINS', title: 'Adam & Eve — The First Human Chapter', desc: 'Humanity begins with two conscious beings gifted with language, curiosity, empathy, and free moral choice—the spark that separated human culture from pure animal instinct and began every story, family, and civilization that followed.', num: '1 FAMILY', cap: 'Every person alive today shares one origin—speaking 7,000+ languages with the exact same brain blueprint.' },
+    { badge: 'ERA 02 / ~2560 BCE · ANCIENT BUILDERS', title: 'Great Pyramid of Cheops (Khufu)', desc: 'Humans stopped only surviving and began building forever. Using 2.3 million precisely cut stone blocks aligned to true north, the Great Pyramid of Giza proved human brains can organize tens of thousands of skilled builders around a single shared vision.', num: '2.3M BLOCKS', cap: 'Tallest human-made structure on Earth for over 3,800 years—built purely with geometry, levers & teamwork.' },
+    { badge: 'ERA 03 / 9TH–3RD C. BCE · CENTRAL ASIA', title: 'Early Scythians & Saka — Masters of the Steppe', desc: 'Across Kazakhstan and Central Asia, nomadic Scythian & Saka riders mastered high-speed horseback archery BEFORE stirrups existed, invented compact composite bows, crafted dazzling "Animal Style" gold (like the Issyk Golden Man), and linked East and West along early Silk Road routes.', num: '4,000+ GOLD', cap: 'Intricate gold plaques adorned the Saka "Golden Man" warrior burial—proving steppe nomads were elite engineers & metallurgists.' },
+    { badge: 'ERA 04 / 8TH–13TH C. · KNOWLEDGE EXPLOSION', title: 'Golden Age of Islam — Birth of Experimental Science', desc: 'From Baghdad’s House of Wisdom to Samarkand and Córdoba, scholars fused affordable paper with rigorous testing: al-Khwarizmi founded algebra (and algorithms!), Ibn al-Haytham pioneered controlled optical experiments, and public hospitals & universities flourished.', num: 'ALGEBRA + OPTICS', cap: 'Ibn al-Haytham proved light enters the eye (not beams shooting out)—inventing the modern experimental method.' },
+    { badge: 'ERA 05 / 14TH–17TH C. · MASS SCALING', title: 'The Renaissance — Gutenberg’s Press Multiplies Minds', desc: 'In 1440, Gutenberg’s movable-type printing press slashed the cost of books and blasted ideas across Europe. Leonardo da Vinci mapped human anatomy, Galileo aimed telescopes at Jupiter’s moons, and science went public.', num: '100× BOOKS', cap: 'Knowledge stopped dying with its author—millions of brains could now debug and upgrade each other’s ideas.' },
+    { badge: 'ERA 06 / 18TH–19TH C. · MACHINE MUSCLE', title: 'The Industrial Revolution — Powering Civilization', desc: 'Coal, steam engines, railways, telegraphs, and electricity multiplied human physical strength 1,000-fold. Cities grew, global travel shrank from months to days, and modern engineering reshaped the planet.', num: '1,000× FORCE', cap: 'For the first time in history, humanity escaped the limits of human and horse muscle.' },
+    { badge: 'ERA 07 / TODAY · SILICON & INTERSTELLAR AGE', title: 'Digital, Space & AI Era — Building Minds Outside Skulls', desc: 'Eight billion humans now connect at light speed, send Voyager past 25 billion km into interstellar space, decode our own DNA, and engineer silicon AI systems—raising the ultimate question on our next slide!', num: '8B LINKED', cap: 'The same 20-watt brain that began with two humans now talks across oceans and builds artificial neural networks.' }
+  ];
+  window.setEra = (idx) => {
+    for (let i = 0; i < ERAS.length; i++) document.getElementById('era' + i).classList.toggle('active', i === idx);
+    const e = ERAS[idx];
+    document.getElementById('esBadge').textContent = e.badge;
+    document.getElementById('esTitle').textContent = e.title;
+    document.getElementById('esDesc').textContent = e.desc;
+    document.getElementById('esNum').textContent = e.num;
+    document.getElementById('esCap').textContent = e.cap;
+  };
+
+  // --- SLIDE 10: NVIDIA GB200 NVL72 VS HUMAN BRAIN POWER SIMULATOR! ---
+  const SCALES = [
+    { head: '120 kW (1 GB200 Rack) = <span style="color:var(--nvidia);">6,000× MORE ELECTRICITY</span> than your 20W brain!', detail: 'Even at low-precision AI math (FP4 = 1.4 Exaflops), one liquid-cooled 3,000 kg NVIDIA rack burns enough power for ~100 homes—while your brain runs on lunch.' },
+    { head: '20.8 MEGAWATTS (173 Racks) = <span style="color:var(--coral);">1,000,000× MORE POWER</span> for 1 Brain in FP32!', detail: 'In full scientific precision (FP32 = 5.76 Petaflops/rack), matching 1 Exaflop takes ~173 GB200 racks (~520 tons of hardware)—a small power plant just to equal ONE student!' },
+    { head: '3.6 MEGAWATTS (30 Racks) just to simulate <span style="color:var(--volt);">THIS 30-STUDENT CLASSROOM</span>!', detail: 'Thirty human brains in this room burn only 600 watts total (less than one microwave). Simulating all 30 on NVIDIA racks needs an industrial substation!' },
+    { head: '960 TERAWATTS = <span style="color:var(--magenta);">50× ALL ELECTRICITY ON PLANET EARTH</span> for 8B Humans!', detail: 'Humanity’s entire global power grid produces ~19 TW. All 8 billion human brains together run on just 160 GW—while matching them in GB200 racks would melt 50 Earth grids!' }
+  ];
+  window.setScale = (idx) => {
+    for (let i = 0; i < 4; i++) document.getElementById('sc' + (i + 1)).classList.toggle('active', i === idx);
+    document.getElementById('simHeadline').innerHTML = SCALES[idx].head;
+    document.getElementById('simDetail').textContent = SCALES[idx].detail;
+  };
+
+  // Slide 03 Bat & Ball + Slide 04 Ebbinghaus
+  document.getElementById('btnBat').addEventListener('click', () => {
+    const el = document.getElementById('batReveal');
+    const on = el.style.display === 'block';
+    el.style.display = on ? 'none' : 'block';
+    document.getElementById('btnBat').textContent = on ? 'REVEAL TRAP' : 'HIDE';
+  });
+  document.getElementById('btnEbb').addEventListener('click', () => {
+    const box = document.getElementById('ebbMini');
+    const on = box.classList.toggle('verified');
+    document.getElementById('btnEbb').textContent = on ? 'RESTORE ILLUSION' : 'VERIFY EQUAL SIZE';
+  });
+
+  // 3D Dock Bindings
+  btnSplit.addEventListener('click', () => { stage3d.setSplit(stage3d.targetSplit > 0.35 ? 0.0 : 0.88); syncDockUI(); });
+  splitSlider.addEventListener('input', (e) => { stage3d.setSplit(Number(e.target.value) / 100); syncDockUI(); });
+  btnMri.addEventListener('click', () => { stage3d.setMriMode(!stage3d.mriMode); syncDockUI(); });
+  btnHead.addEventListener('click', () => { stage3d.setHeadVisible(stage3d.targetHead < 0.3); syncDockUI(); });
+  btnReset3d.addEventListener('click', () => { if (activePreset && activePreset.mode === 'brain') { stage3d.resetView(activePreset); syncDockUI(); } });
+
+  // Grid Cards
+  slides.forEach((s, i) => {
+    const c = document.createElement('div');
+    c.className = 'grid-card';
+    c.innerHTML = `<small>SLIDE ${String(i + 1).padStart(2, '0')}</small><strong>${s.dataset.title}</strong>`;
+    c.addEventListener('click', () => { applySlide(i); toggleGrid(); });
+    gridCards.appendChild(c);
+  });
+
+  // HUD & Laser Pointer
+  document.getElementById('btnPrev').addEventListener('click', () => applySlide(current - 1));
+  document.getElementById('btnNext').addEventListener('click', () => applySlide(current + 1));
+  document.getElementById('btnGrid').addEventListener('click', toggleGrid);
+  document.getElementById('btnNotes').addEventListener('click', toggleNotes);
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnFull').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+  document.getElementById('btnLaser').addEventListener('click', () => {
+    const on = document.body.classList.toggle('laser-on');
+    document.getElementById('btnLaser').classList.toggle('active', on);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!document.body.classList.contains('laser-on')) return;
+    spotlight.style.left = e.clientX + 'px'; spotlight.style.top = e.clientY + 'px';
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); applySlide(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); applySlide(current - 1); }
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'p' || e.key === 'P') document.getElementById('btnLaser').click();
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('btnFull').click();
+    else if (e.key === 'Escape') { gridModal.classList.remove('open'); notesDrawer.classList.remove('open'); }
+  });
+
+  // Deep-link support (?slide=5&sub=compassion)
+  const params = new URLSearchParams(window.location.search);
+  const startSlide = Math.max(1, Math.min(total, parseInt(params.get('slide') || '1', 10) || 1)) - 1;
+  applySlide(startSlide, true);
+
+  const sub = params.get('sub');
+  if (startSlide === 2 && ['general', 'specific', 'feeling'].includes(sub)) { window.setBrainMode(sub); stage3d.snapToTargets(); }
+  if (startSlide === 3 && ['hearing', 'smell', 'taste', 'touch'].includes(sub)) { window.setSenseTab(sub); stage3d.snapToTargets(); }
+  if (startSlide === 4 && ['sad', 'fear', 'empathy', 'compassion'].includes(sub)) { window.setEmotion(sub); stage3d.snapToTargets(); }
+  if (startSlide === 8 && sub && !isNaN(Number(sub))) { window.setEra(Number(sub)); }
+  if (startSlide === 9 && sub && !isNaN(Number(sub))) { window.setScale(Number(sub)); }
+
+  void document.body.offsetHeight;
+  requestAnimationFrame(() => document.body.classList.remove('no-anim'));
+</script>
+</body>
+</html>
