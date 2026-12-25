@@ -1,5 +1,8 @@
 # Guide to Humans — Interactive 3D Brain & MRI Presentation
 
+**Live Presentation (GitHub Pages):** https://bolatmansur.github.io/PPT-for-brain-/  
+**Source Repository:** https://github.com/BolatMansur/PPT-for-brain-
+
 An open-source, interactive 3D HTML5 presentation explaining humanity, science, the human brain, emotions, senses, dopamine, history, and biological vs. silicon compute (Human Brain `20W` vs. NVIDIA GB200 NVL72 `120,000W`) — built for the KUAS *Talking to Aliens* project.
 
 ### Features
@@ -12,7 +15,12 @@ An open-source, interactive 3D HTML5 presentation explaining humanity, science, 
 
 ## Run Locally (Zero Dependencies!)
 
-Anyone who clones or downloads this folder can run it locally in seconds—no `npm install` required:
+Anyone with this link can clone and run it locally in seconds—no `npm install` required:
+
+```bash
+git clone https://github.com/BolatMansur/PPT-for-brain-.git
+cd PPT-for-brain-
+```
 
 ### Windows (1-Click)
 Double-click **`OPEN_PRESENTATION.bat`** (requires Node.js), **OR** open `Guide_to_Humans_3D_Standalone.html` directly in any browser without any server!
